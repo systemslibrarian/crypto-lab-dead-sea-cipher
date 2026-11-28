@@ -17,7 +17,11 @@ A browser-based cryptographic history demo that walks the full arc of cryptograp
 
 The demo steps through the cipher timeline from Atbash and Caesar, through the Vigenère polyalphabetic cipher and the one-time pad, up to AES-256-GCM. Along the way it runs live attacks — Caesar brute force, Kasiski analysis of Vigenère, two-time-pad recovery from one-time-pad key reuse — and finishes by showing AES-256-GCM rejecting a tampered ciphertext, so each cipher's failure mode and the fix that followed are demonstrated interactively.
 
+Frank Miller published a telegraph-code method in 1882 that historians identify as an early one-time-pad description. The date refers to that publication. Whether it influenced the later Vernam–Mauborgne work remains uncertain. [Steven Bellovin, *Frank Miller: Inventor of the One-Time Pad*](https://doi.org/10.1080/01611194.2011.583711)
+
 ## What Can Go Wrong
+
+- **Pad randomness depends on the runtime.** The pad generator uses Web Crypto when available and falls back to `Math.random()` otherwise. That fallback cannot supply the randomness required for a one-time pad. Treat the fallback output as a classroom simulation.
 
 - **Monoalphabetic substitution leaks structure.** Atbash, Caesar, and simple substitution preserve letter frequencies, so frequency analysis and brute force over a tiny key space recover the plaintext quickly.
 - **Vigenère is broken by period detection.** Once the key length is found (Kasiski examination, index of coincidence), the cipher reduces to several independent Caesar shifts and falls to frequency analysis.
@@ -29,7 +33,7 @@ The demo steps through the cipher timeline from Atbash and Caesar, through the V
 - The ciphers in this demo are primarily of historical and educational value; the classical ones are obsolete for protecting real data.
 - Substitution and Vigenère-style ciphers persist in puzzles, CTF challenges, and teaching exercises for cryptanalysis fundamentals.
 - The one-time pad, when keys are truly random, single-use, and as long as the message, remains the textbook example of information-theoretic perfect secrecy.
-- AES-256-GCM, the modern endpoint of the timeline, is the authenticated cipher actually deployed today in TLS, disk encryption, and countless protocols.
+- AES is the block cipher. The final panel uses GCM for authenticated encryption, as do some TLS 1.3 cipher suites. Storage systems can use a different AES mode, such as XTS-AES for disk-sector confidentiality. [TLS 1.3, Appendix B.4](https://www.rfc-editor.org/rfc/rfc8446.html#appendix-B.4) and [NIST SP 800-38E](https://csrc.nist.gov/pubs/sp/800/38/e/final).
 
 ## How to Run Locally
 
