@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { atbash, atbashHebrew } from '../ciphers/atbash.ts';
 import { caesarEncrypt, caesarDecrypt, caesarBruteForce } from '../ciphers/caesar.ts';
 import { vigenereEncrypt, vigenereDecrypt } from '../ciphers/vigenere.ts';
@@ -102,6 +102,25 @@ describe('One-Time Pad', () => {
     const ciphertext = otpEncrypt(plaintext, key);
     const decrypted = otpDecrypt(ciphertext, key);
     expect(bytesToText(decrypted)).toBe('HELLO');
+  });
+
+  it('refuses a missing secure randomness source and supports pads larger than the Web Crypto quota', () => {
+    try {
+      vi.stubGlobal('crypto', undefined);
+      expect(() => generateOTPKey(4)).toThrow(/Secure random/);
+      const lengths: number[] = [];
+      vi.stubGlobal('crypto', { getRandomValues(bytes: Uint8Array) {
+        lengths.push(bytes.length);
+        bytes.fill(lengths.length);
+        return bytes;
+      } });
+      const key = generateOTPKey(65_537);
+      expect(lengths).toEqual([65_536, 1]);
+      expect(key[65_535]).toBe(1);
+      expect(key[65_536]).toBe(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('key reuse attack: C1 XOR C2 = P1 XOR P2', () => {

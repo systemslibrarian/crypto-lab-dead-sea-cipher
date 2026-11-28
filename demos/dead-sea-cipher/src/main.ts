@@ -719,6 +719,8 @@ function buildOTPPanel(): string {
 
     <div class="card">
       <h3>Live XOR Encryption</h3>
+      <p class="note">Each encryption uses a fresh pad. Generate one first, or let Encrypt draw it for you.</p>
+      <p id="otp-random-status" role="alert"></p>
       <div class="cipher-io">
         <div class="io-group">
           <label for="otp-input">Plaintext</label>
@@ -780,7 +782,6 @@ function buildOTPPanel(): string {
   `;
 }
 
-let otpState: { key?: Uint8Array; plainBytes?: Uint8Array; cipherBytes?: Uint8Array } = {};
 let otpReuseState: { p1Bytes?: Uint8Array; p2Bytes?: Uint8Array; c1?: Uint8Array; c2?: Uint8Array; key?: Uint8Array } = {};
 
 function initOTP(): void {
@@ -791,39 +792,47 @@ function initOTP(): void {
   const genBtn = document.getElementById('otp-gen-key')!;
   const encBtn = document.getElementById('otp-encrypt-btn')!;
 
-  /**
-   * Drop a ciphertext/plaintext pair that no longer belongs to what is on
-   * screen. A displayed ciphertext outlives its inputs the moment the plaintext
-   * is edited or the key is redrawn — and the "Decrypted" readout beside it
-   * then claims a round-trip that the shown key and message never performed.
-   */
-  function invalidateCiphertext(): void {
-    otpState.cipherBytes = undefined;
+  const status = document.getElementById('otp-random-status')!;
+  let pendingPad: Uint8Array | undefined;
+
+  function clearRecord(): void {
+    pendingPad = undefined;
+    keyDisplay.textContent = '—';
     ctDisplay.textContent = '—';
     decDisplay.textContent = '—';
   }
 
-  input.addEventListener('input', invalidateCiphertext);
+  function drawPad(length: number): Uint8Array | undefined {
+    status.textContent = '';
+    try {
+      return generateOTPKey(length);
+    } catch {
+      clearRecord();
+      status.textContent = 'Could not obtain secure random bytes. No pad was generated.';
+      return undefined;
+    }
+  }
+
+  input.addEventListener('input', () => {
+    clearRecord();
+    status.textContent = '';
+  });
 
   genBtn.addEventListener('click', () => {
-    const plainBytes = textToBytes(input.value);
-    otpState.key = generateOTPKey(plainBytes.length);
-    otpState.plainBytes = plainBytes;
-    keyDisplay.textContent = bytesToHex(otpState.key);
-    invalidateCiphertext();
+    clearRecord();
+    pendingPad = drawPad(textToBytes(input.value).length);
+    if (pendingPad) keyDisplay.textContent = bytesToHex(pendingPad);
   });
 
   encBtn.addEventListener('click', () => {
     const plainBytes = textToBytes(input.value);
-    if (!otpState.key || otpState.key.length < plainBytes.length) {
-      otpState.key = generateOTPKey(plainBytes.length);
-      keyDisplay.textContent = bytesToHex(otpState.key);
-    }
-    otpState.plainBytes = plainBytes;
-    otpState.cipherBytes = otpEncrypt(plainBytes, otpState.key);
-    ctDisplay.textContent = bytesToHex(otpState.cipherBytes);
-    const dec = otpDecrypt(otpState.cipherBytes, otpState.key);
-    decDisplay.textContent = bytesToText(dec);
+    const pad = pendingPad?.length === plainBytes.length ? pendingPad : drawPad(plainBytes.length);
+    pendingPad = undefined;
+    if (!pad) return;
+    const ciphertext = otpEncrypt(plainBytes, pad);
+    keyDisplay.textContent = bytesToHex(pad);
+    ctDisplay.textContent = bytesToHex(ciphertext);
+    decDisplay.textContent = bytesToText(otpDecrypt(ciphertext, pad));
   });
 
   // Key reuse demo
@@ -841,7 +850,12 @@ function initOTP(): void {
   reuseBtn.addEventListener('click', () => {
     const p1 = textToBytes(MSG1);
     const p2 = textToBytes(MSG2);
-    const key = generateOTPKey(Math.max(p1.length, p2.length));
+    const key = drawPad(Math.max(p1.length, p2.length));
+    if (!key) {
+      otpReuseState = {};
+      reuseOutput.style.display = 'none';
+      return;
+    }
     const c1 = otpEncrypt(p1, key);
     const c2 = otpEncrypt(p2, key);
     const xorCiphers = otpKeyReuseAttack(c1, c2); // C1 ⊕ C2

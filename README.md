@@ -21,7 +21,7 @@ Frank Miller published a telegraph-code method in 1882 that historians identify 
 
 ## What Can Go Wrong
 
-- **Pad randomness depends on the runtime.** The pad generator uses Web Crypto when available and falls back to `Math.random()` otherwise. That fallback cannot supply the randomness required for a one-time pad. Treat the fallback output as a classroom simulation.
+- **Pad randomness depends on the runtime.** The pad generator requires Web Crypto. If it cannot obtain secure random bytes, the lab clears the displayed record and reports the failure. The ordinary encryption panel consumes a pad once, including when the next message has the same length.
 
 - **Monoalphabetic substitution leaks structure.** Atbash, Caesar, and simple substitution preserve letter frequencies, so frequency analysis and brute force over a tiny key space recover the plaintext quickly.
 - **Vigenère is broken by period detection.** Once the key length is found (Kasiski examination, index of coincidence), the cipher reduces to several independent Caesar shifts and falls to frequency analysis.

@@ -468,6 +468,37 @@ test('OTP: encryption round-trips, and a ciphertext is retired when its inputs c
   expect(newKey).not.toBe(keyHex);
 });
 
+test('OTP consumes a prepared pad once and clears the record if secure randomness fails', async ({ page }) => {
+  await page.goto('.');
+  await openEra(page, 'otp');
+  await page.evaluate(() => {
+    let calls = 0;
+    Object.defineProperty(crypto, 'getRandomValues', { configurable: true, value(bytes: Uint8Array) {
+      calls++;
+      if (calls === 3) throw new Error('entropy unavailable');
+      bytes.fill(calls);
+      return bytes;
+    } });
+  });
+  await page.locator('#otp-input').fill('AB');
+  await page.locator('#otp-gen-key').click();
+  await expect(page.locator('#otp-key')).toHaveText('0101');
+  await page.locator('#otp-encrypt-btn').click();
+  await expect(page.locator('#otp-key')).toHaveText('0101');
+  await page.locator('#otp-input').fill('CD');
+  await page.locator('#otp-encrypt-btn').click();
+  await expect(page.locator('#otp-key')).toHaveText('0202');
+  await expect(page.locator('#otp-decrypted')).toHaveText('CD');
+  await page.locator('#otp-encrypt-btn').click();
+  await expect(page.locator('#otp-random-status')).toContainText('No pad was generated');
+  for (const id of ['otp-key', 'otp-decrypted', 'otp-ciphertext']) {
+    await expect(page.locator('#' + id)).toHaveText('—');
+  }
+  await page.locator('#otp-encrypt-btn').click();
+  await expect(page.locator('#otp-key')).toHaveText('0404');
+  await expect(page.locator('#otp-random-status')).toBeEmpty();
+});
+
 /* ---------------------------------------------------------------------- AES */
 
 test('AES-256-GCM: encrypt/decrypt round-trips and every field the panel shows is well formed', async ({

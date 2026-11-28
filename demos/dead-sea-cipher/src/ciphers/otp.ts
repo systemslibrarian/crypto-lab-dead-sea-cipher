@@ -6,14 +6,17 @@
  */
 
 export function generateOTPKey(length: number): Uint8Array {
+  if (!Number.isSafeInteger(length) || length < 0) {
+    throw new RangeError('Pad length must be a non-negative safe integer');
+  }
+  const source = globalThis.crypto;
+  if (typeof source?.getRandomValues !== 'function') {
+    throw new Error('Secure random bytes are unavailable');
+  }
   const key = new Uint8Array(length);
-  if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
-    crypto.getRandomValues(key);
-  } else {
-    // Fallback for test environments
-    for (let i = 0; i < length; i++) {
-      key[i] = Math.floor(Math.random() * 256);
-    }
+  // Web Crypto limits a single request to 65,536 bytes.
+  for (let offset = 0; offset < length; offset += 65_536) {
+    source.getRandomValues(key.subarray(offset, offset + 65_536));
   }
   return key;
 }
