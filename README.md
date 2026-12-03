@@ -2,7 +2,7 @@
 
 ## What It Is
 
-A browser-based cryptographic history demo that walks the full arc of cryptographic history — from Atbash (~600 BCE) through AES (FIPS 197, 2001 CE) in GCM mode (NIST SP 800-38D, 2007 CE). The Caesar panel also implements the affine cipher, including inverse checks, collisions, all 312 keys and known-letter recovery. Each stage shows why a cipher failed and what the next one fixed, turning the timeline into a story about how secrecy was repeatedly broken and rebuilt.
+A browser-based cryptographic history demo that walks the full arc of cryptographic history — from Atbash (~600 BCE) through AES (FIPS 197, 2001 CE) in GCM mode (NIST SP 800-38D, 2007 CE). The Caesar panel also implements the affine cipher, including inverse checks, collisions, all 312 keys and known-letter recovery. The historical exercises show cipher weaknesses and the consequences of reusing a one-time pad. The final exercise shows authenticated decryption rejecting modified data.
 
 ## When to Use It
 
@@ -15,7 +15,7 @@ A browser-based cryptographic history demo that walks the full arc of cryptograp
 
 **[systemslibrarian.github.io/crypto-lab-dead-sea-cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/)**
 
-The demo steps through the cipher timeline from Atbash and Caesar, through the Vigenère polyalphabetic cipher and the one-time pad, up to AES-256-GCM. Along the way it runs live attacks — Caesar brute force, Kasiski analysis of Vigenère, two-time-pad recovery from one-time-pad key reuse — and finishes by showing AES-256-GCM rejecting a tampered ciphertext, so each cipher's failure mode and the fix that followed are demonstrated interactively.
+The demo steps through the cipher timeline from Atbash and Caesar, through the Vigenère polyalphabetic cipher and the one-time pad, up to AES-256-GCM. Along the way it runs live attacks — Caesar brute force, Kasiski analysis of Vigenère, two-time-pad recovery from one-time-pad key reuse — and finishes by showing AES-256-GCM rejecting a modified ciphertext, the expected outcome of its authentication check.
 
 Frank Miller published a telegraph-code method in 1882 that historians identify as an early one-time-pad description. The date refers to that publication. Whether it influenced the later Vernam–Mauborgne work remains uncertain. [Steven Bellovin, *Frank Miller: Inventor of the One-Time Pad*](https://doi.org/10.1080/01611194.2011.583711)
 
@@ -62,8 +62,8 @@ From `demos/dead-sea-cipher`, run `npm ci`, `npm test`, `npm run build`, and `np
 | Coverage | Atbash → Caesar → Vigenère → OTP → AES-256-GCM |
 | Time span | ~600 BCE to 2007 CE |
 | Scripture connection | Jeremiah 25:26, 51:1, 51:41 |
-| Live attacks | Caesar brute force, Kasiski, OTP key reuse, AES tamper detection |
-| Educational focus | Why each cipher failed; what the next fixed |
+| Interactive checks | Caesar brute force, Kasiski, OTP key reuse, AES-GCM authentication |
+| Educational focus | Historical cipher weaknesses, misuse, and modern authentication |
 
 Narrative companion: [ciphermuseum.com](https://ciphermuseum.com).
 

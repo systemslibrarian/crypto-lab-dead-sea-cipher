@@ -114,7 +114,7 @@ export async function aesDecrypt(payload: AESPayload, passphrase: string): Promi
     combined
   );
 
-  return new TextDecoder().decode(decrypted);
+  return new TextDecoder('utf-8', { ignoreBOM: true }).decode(decrypted);
 }
 
 export async function aesVerifyIntegrity(payload: AESPayload, passphrase: string): Promise<boolean> {

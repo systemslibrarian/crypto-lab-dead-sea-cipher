@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test as base, type Page } from '@playwright/test';
 
 /**
@@ -1403,4 +1404,26 @@ test('coincidence displays distinguish an unavailable pair from a measured zero'
   await expect(page.locator('#vig-ic-needle')).toBeVisible();
   await page.locator('#vig-key').fill('');
   await expect(page.locator('#vig-ic-needle')).toBeHidden();
+});
+
+test('ordinary OTP and AES-GCM preserve leading U+FEFF as message content', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('.');
+  const plaintext = '\uFEFFcafé 📖';
+
+  await openEra(page, 'otp');
+  await page.locator('#otp-input').fill(plaintext);
+  await page.locator('#otp-encrypt-btn').click();
+  expect(await page.locator('#otp-decrypted').textContent()).toBe(plaintext);
+  expect((await new AxeBuilder({ page }).include('#otp-decrypted')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()).violations).toEqual([]);
+
+  await openEra(page, 'aes');
+  await page.locator('#aes-input').fill(plaintext);
+  await page.locator('#aes-encrypt-btn').click();
+  await expect(page.locator('#aes-tag')).not.toBeEmpty({ timeout: CRYPTO_TIMEOUT });
+  await page.locator('#aes-decrypt-btn').click();
+  await expect.poll(() => page.locator('#aes-decrypted').textContent()).toBe(plaintext);
+  expect((await new AxeBuilder({ page }).include('#aes-decrypted')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()).violations).toEqual([]);
 });

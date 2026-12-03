@@ -51,7 +51,7 @@ export function textToBytes(text: string): Uint8Array {
 }
 
 export function bytesToText(bytes: Uint8Array): string {
-  return new TextDecoder().decode(bytes);
+  return new TextDecoder('utf-8', { ignoreBOM: true }).decode(bytes);
 }
 
 export function bytesToHex(bytes: Uint8Array): string {

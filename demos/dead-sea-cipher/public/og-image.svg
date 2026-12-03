@@ -57,5 +57,5 @@
     </g>
   </g>
 
-  <text x="92" y="575" fill="#606078" font-size="22" font-family="'Inter', system-ui, sans-serif">Every cipher, a live encoder + the attack that broke it.</text>
+  <text x="92" y="575" fill="#606078" font-size="22" font-family="'Inter', system-ui, sans-serif">Classical cipher weaknesses and modern GCM authentication.</text>
 </svg>

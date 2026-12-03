@@ -27,7 +27,7 @@ function buildApp(): void {
       <div class="cl-hero-main">
         <h1 class="cl-hero-title">Dead Sea Cipher</h1>
         <p class="cl-hero-sub">Atbash · Caesar · Vigenère · One-Time Pad · AES-256-GCM</p>
-        <p class="cl-hero-desc">Walk the arc of cryptographic history one era at a time — encrypt with each cipher live, then run the very attack that broke it.</p>
+        <p class="cl-hero-desc">Explore classical cipher weaknesses and what goes wrong when a one-time pad is reused. See how AES-GCM rejects modified data.</p>
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
