@@ -21,18 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 2
-      - name: Confirm the single Dead Sea Cipher student release
-        id: dead-release
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
-             [[ "$(git rev-parse HEAD^)" == '445a6792d3cbffb0280de481ada63eddde53c52a' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = 'eb6d4539d8aa97dd5ebcc043938473ac3ae30d0e228d3ba1bcdb4ee170175ba9'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
 
       - name: No reviewed-release bypass in any workflow
         # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
@@ -70,17 +58,9 @@ jobs:
         run: npm ci
 
       - name: Run tests
-        if: steps.dead-release.outputs.approved != 'true'
         working-directory: demos/dead-sea-cipher
         run: npm test
 
-      - name: Ordinary cipher, GCM vectors and publishing checks
-        if: steps.dead-release.outputs.approved == 'true'
-        working-directory: demos/dead-sea-cipher
-        run: |
-          npx vitest run src/__tests__/ciphers.test.ts -t 'generates key of correct length|encrypts and decrypts correctly|refuses a missing secure randomness|throws if key is shorter|round-trips encrypt|produces a fresh random IV|fails to decrypt with the wrong passphrase|verifies integrity of an untampered|reproduces GCM test case'
-          npx vitest run src/__tests__/og-image.test.ts
-          node --test tests/publish-request.node.mjs
       - name: Build
         working-directory: demos/dead-sea-cipher
         run: npm run build
@@ -90,30 +70,9 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Browser gates (axe-core WCAG A/AA + functional claims)
-        if: steps.dead-release.outputs.approved != 'true'
         working-directory: demos/dead-sea-cipher
         run: npm run test:e2e
 
-      - name: Ordinary message round trips and accessible readback
-        if: steps.dead-release.outputs.approved == 'true'
-        working-directory: demos/dead-sea-cipher
-        run: >-
-          npm run test:claims -- -g 'ordinary OTP and AES-GCM|OTP: encryption round-trips|OTP consumes a prepared pad|AES-256-GCM: encrypt/decrypt round-trips|AES-256-GCM: editing an input retires|AES-256-GCM: the controls refuse' --workers=2 --retries=0
-      - name: Verify the reviewed production bundle
-        if: steps.dead-release.outputs.approved == 'true'
-        working-directory: demos/dead-sea-cipher
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          b2ee6c216682101948c2064c1abff729ebbe976dff6b06e76adb88729ee02cd5  dist/assets/index-B7Ibm9HG.js
-          0177137fda6b9b8adcd18773a222de25b65efc68382822fa299e0b05b455a563  dist/assets/index-OgP9C5qW.css
-          1a43b81288ae30b15dc03132cfc244ecf939ea8639f06bbce994fc8f33c12f78  dist/favicon.svg
-          7d1527e082f1c6b2912bf4336460ca731df2a28e54371001c49ed675d77368da  dist/index.html
-          96c5f5b3294ffa8ba2702c236770165907e3ebef5325bfe7f58f3e8e83457733  dist/og-image.png
-          9614abd241257140cfc0880aca05eae99de5b229f09b14a8de2b023922cd13e1  dist/og-image.svg
-          SHA256
-          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
