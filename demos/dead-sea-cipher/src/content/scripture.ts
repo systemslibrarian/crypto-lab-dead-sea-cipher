@@ -75,7 +75,7 @@ export const ERAS: EraInfo[] = [
     name: 'Vigenère Cipher',
     year: '1553',
     tagline: 'Le chiffre indéchiffrable — or so they thought',
-    fatalFlaw: 'Repeating key creates patterns. Kasiski examination (1863) reveals the key length, then each column falls to frequency analysis.',
+    fatalFlaw: 'Repeating key creates patterns. Kasiski examination (1863) proposes candidate key lengths, then frequency analysis tests the resulting columns.',
     whatItFixed: 'Polyalphabetic substitution — each letter can encrypt to many different ciphertext letters.',
     whatNextFixed: 'The One-Time Pad eliminated key repetition entirely: the key is as long as the message.',
   },
@@ -116,11 +116,11 @@ export const LESSONS_MAP = [
   },
   {
     flaw: 'Vigenère: Repeating key creates patterns',
-    aesSolution: 'AES uses unique IVs and counter mode — no pattern repetition',
+    aesSolution: 'This GCM exercise uses fresh IVs and counter mode so the keystream does not repeat',
   },
   {
     flaw: 'OTP: Key as long as message, impossible distribution',
-    aesSolution: 'AES derives a 256-bit key from a passphrase via PBKDF2',
+    aesSolution: 'This exercise derives a 256-bit AES key from a passphrase via PBKDF2',
   },
   {
     flaw: 'All classical: No integrity verification',

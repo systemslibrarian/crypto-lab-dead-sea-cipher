@@ -122,7 +122,7 @@
     .cl-btn,.cl-icon{min-width:44px}
   }
 </style>
-<a class="cl-skip-link" href="#app">Skip to content</a>
+<a class="cl-skip-link" href="#main-content">Skip to content</a>
 <header class="cl-topbar" role="banner" aria-label="Crypto Lab">
   <a class="cl-brand" href="https://crypto-lab.systemslibrarian.dev/">
     <span class="cl-badge">CL</span>
@@ -165,8 +165,8 @@
     else dedupeBanner();
   })();
 </script>
-    <!-- role="main" (not <main>) so the lab's CSS/JS keep addressing a div. -->
-    <div id="app" role="main"></div>
+    <!-- The app creates one real main landmark and keeps Further reading outside it. -->
+    <div id="app"></div>
     <noscript>
       <p style="max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; text-align: center; font-family: Georgia, serif;">
         Dead Sea Cipher is an interactive cryptography demo that runs entirely in your browser.

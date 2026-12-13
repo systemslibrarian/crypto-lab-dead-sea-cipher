@@ -2,7 +2,7 @@
 
 ## What It Is
 
-A browser-based cryptographic history demo that walks the full arc of cryptographic history — from Atbash (~600 BCE) through AES (FIPS 197, 2001 CE) in GCM mode (NIST SP 800-38D, 2007 CE). The Caesar panel also implements the affine cipher, including inverse checks, collisions, all 312 keys and known-letter recovery. The historical exercises show cipher weaknesses and the consequences of reusing a one-time pad. The final exercise shows authenticated decryption rejecting modified data.
+A browser-based cryptographic history demo that walks the full arc of cryptographic history — from Atbash (~600 BCE) through AES (FIPS 197, 2001 CE) in GCM mode (NIST SP 800-38D, 2007 CE). The Caesar panel also implements the affine cipher, including inverse checks, collisions, all 312 keys and known-letter recovery. The historical exercises show cipher weaknesses and the consequences of reusing a one-time pad. The final exercise shows authenticated decryption rejecting modified data. A Python Challenge lets students recover fresh affine keys and measure the exact-key success rate.
 
 ## When to Use It
 
@@ -24,7 +24,7 @@ Frank Miller published a telegraph-code method in 1882 that historians identify 
 - **Pad randomness depends on the runtime.** The pad generator requires Web Crypto. If it cannot obtain secure random bytes, the lab clears the displayed record and reports the failure. The ordinary encryption panel consumes a pad once, including when the next message has the same length.
 
 - **Monoalphabetic substitution leaks structure.** Atbash, Caesar, and simple substitution preserve letter frequencies, so frequency analysis and brute force over a tiny key space recover the plaintext quickly.
-- **Vigenère is broken by period detection.** Once the key length is found (Kasiski examination, index of coincidence), the cipher reduces to several independent Caesar shifts and falls to frequency analysis.
+- **Vigenère is broken by period detection.** Kasiski examination and the index of coincidence propose candidate periods; testing the resulting Caesar columns with frequency analysis can recover the key on suitable ciphertext.
 - **One-time-pad key reuse is catastrophic.** Reusing a pad turns it into a two-time pad; XORing two ciphertexts cancels the key and exposes both messages to crib-dragging.
 - **Confidentiality without integrity is not enough.** Classical ciphers provide no authentication, so a ciphertext can be altered undetected — the lesson that motivates authenticated encryption (AES-256-GCM) at the end of the timeline.
 
@@ -33,7 +33,7 @@ Frank Miller published a telegraph-code method in 1882 that historians identify 
 - The ciphers in this demo are primarily of historical and educational value; the classical ones are obsolete for protecting real data.
 - Substitution and Vigenère-style ciphers persist in puzzles, CTF challenges, and teaching exercises for cryptanalysis fundamentals.
 - The one-time pad, when keys are truly random, single-use, and as long as the message, remains the textbook example of information-theoretic perfect secrecy.
-- AES is the block cipher. The final panel uses GCM for authenticated encryption, as do some TLS 1.3 cipher suites. Storage systems can use a different AES mode, such as XTS-AES for disk-sector confidentiality. [TLS 1.3, Appendix B.4](https://www.rfc-editor.org/rfc/rfc8446.html#appendix-B.4) and [NIST SP 800-38E](https://csrc.nist.gov/pubs/sp/800/38/e/final).
+- AES is the block cipher. The final panel separately applies GCM's authenticated-encryption construction and IV requirements; it demonstrates one browser exercise, not a complete application protocol.
 
 ## How to Run Locally
 
@@ -44,6 +44,18 @@ npm install
 npm run dev
 ```
 
+## Python Challenge Kit
+
+The page links `dead-sea-cipher-python-kit.zip`, built from `demos/dead-sea-cipher/python/`. It contains the native oracle, runner, starter, worked solution, shared helpers, fixtures, and tests. From that directory, run `python3 run_game.py solutions/chi_square.py --trials 20` or `python3 -m unittest discover -s tests -v`.
+
+## Primary Sources
+
+- **Atbash, Caesar and affine cipher, One-time pad, Full Arc, Challenge.** C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x) — Atbash: Pages twenty-four through twenty-nine explain why language statistics and small key uncertainty matter to classical secrecy systems. Caesar and affine cipher: The cryptanalysis discussion distinguishes key counting from the statistical structure that a monoalphabetic substitution preserves. One-time pad: Pages forty-four through forty-six state the perfect-secrecy condition and pages fifty-nine through sixty treat key reuse and language redundancy. Full Arc: The secrecy-system framework supplies the boundary between historical frequency attacks, perfect secrecy and computational constructions. Challenge: The language-statistics analysis motivates exhaustive affine-key ranking while keeping the result scoped to this declared toy distribution. (Catalog TP021; Crossref checked 2026-12-13.)
+- **One-time pad.** Steven M. Bellovin, “Frank Miller: Inventor of the One-Time Pad,” Cryptologia, vol. 35, no. 3, 2011, pp. 203–222. [doi:10.1080/01611194.2011.583711](https://doi.org/10.1080/01611194.2011.583711) — One-time pad: The historical reconstruction identifies Miller’s surviving 1882 record while separating provenance from later Vernam–Mauborgne influence. (Catalog TP023; Crossref checked 2026-12-13.)
+- **Vigenère.** April Lia Hananto, Arip Solehudin, Agung Susilo Yuda Irawan and Bayu Priyatna, “Analyzing the Kasiski Method Against Vigenere Cipher,” arXiv, 2019. [doi:10.48550/arXiv.1912.04519](https://doi.org/10.48550/arXiv.1912.04519) — Vigenère: Pages two through eight work through repeated sequences, distances and candidate keyword lengths rather than treating the first factor as proof. (Catalog ARX-1912.04519v1; Crossref checked 2026-12-13.)
+- **AES-256-GCM.** National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197 Update 1, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1) — AES-256-GCM: Sections three through six define the AES block cipher, its parameters and transformations without turning AES itself into an application protocol. (Catalog CL11485; Crossref checked 2026-12-13.)
+- **AES-256-GCM.** M J Dworkin, “Recommendation for block cipher modes of operation :,” NIST Special Publication 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D) — AES-256-GCM: The authenticated-encryption definition and IV requirements separate GCM’s tag guarantee from a generic checksum claim. (Catalog CL11469; Crossref checked 2026-12-13.)
+
 ## Related Demos
 
 - [crypto-lab-vigenere-break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/) — breaks the Vigenère cipher with Kasiski examination and index of coincidence.
@@ -53,7 +65,7 @@ npm run dev
 
 ## Build & Verify
 
-From `demos/dead-sea-cipher`, run `npm ci`, `npm test`, `npm run build`, and `npx playwright test` (all specs). The suites contain **63 Vitest tests**, **2 node:test tests**, and **67 Playwright tests** (17 accessibility + 50 claims). The affine suite checks all 312 round trips, all 26⁴ known-letter tuples and 2,000 seeded three-pair tuples against independent brute force. The five affine accessibility states are scanned at 1280px, 380px and 320px. Expected affine values are arithmetic facts and original examples, not published test vectors. `node scripts/check-affine-mutations.mjs` (from the repository root) proves the source changes are caught: **14/14 mutations killed**, with the exact build artifact restored and the owning test green after every case.
+From `demos/dead-sea-cipher`, run `npm ci`, `npm test`, `npm run test:python`, `npm run build`, and `npx playwright test` (all specs). The suites contain **75 Vitest tests**, **2 node:test tests**, **5 Python-kit tests**, and **81 Playwright tests** (19 accessibility + 54 existing claims + 8 Challenge/reading). The affine suite checks all 312 round trips, all 26⁴ known-letter tuples and 2,000 seeded three-pair tuples against independent brute force. The Challenge corpus derivation separately checks all 3,120 message/key cases. The seven affine/Challenge accessibility states are scanned at 1280px, 380px and, where applicable, 320px. `node scripts/check-affine-mutations.mjs` (from the repository root) proves the legacy affine source changes are caught; `npm run test:challenge-mutation` independently inverts each of the three Tier A recovery conditions and requires a changed production artifact, the named owner failure, and exact restoration.
 
 ## Historical & Classical Ciphers
 

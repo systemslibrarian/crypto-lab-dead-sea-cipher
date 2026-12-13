@@ -159,13 +159,13 @@ const STATES: State[] = [
       await page.locator('#vig-kasiski-btn').click();
       await expect(page.locator('#vig-kasiski-viz')).toBeVisible();
       expect(await page.locator('#vig-kasiski-strip .k-char.k-hit').count()).toBeGreaterThan(0);
-      await expect(page.locator('#vig-kasiski-factors')).toContainText('key length = 5');
+      await expect(page.locator('#vig-kasiski-factors')).toContainText('probable key length = 5');
       await expect(page.locator('#vig-kasiski-factors')).toContainText(
-        'recovering the key "LEMON"',
+        'candidate key "LEMON"',
       );
       await page.locator('.kasiski-details summary').click();
       await expect(page.locator('#vig-kasiski-output')).toBeVisible();
-      await expect(page.locator('#vig-kasiski-output')).toContainText('RECOVERED KEY: "LEMON"');
+      await expect(page.locator('#vig-kasiski-output')).toContainText('CANDIDATE KEY: "LEMON"');
     },
   },
   {
@@ -293,6 +293,30 @@ const STATES: State[] = [
       await expect(page.locator('.arc-item')).toHaveCount(5);
       await expect(page.locator('#panel-full-arc .scripture-card')).toHaveCount(2);
       await expect(page.locator('#panel-full-arc')).toContainText('Reflection');
+    },
+  },
+  {
+    label: 'Challenge / completed exact-recovery batch',
+    drive: async (page) => {
+      await openEra(page, 'challenge');
+      await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
+      await page.locator('#student-worked summary').click();
+      await page.locator('#student-load-worked').click();
+      await page.locator('#student-trials').fill('10');
+      await page.locator('#student-run').click();
+      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
+      await expect(page.locator('#student-wins')).toHaveText('10');
+    },
+  },
+  {
+    label: 'Challenge / wrong return type error',
+    drive: async (page) => {
+      await openEra(page, 'challenge');
+      await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
+      await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    return [7, 3]\n');
+      await page.locator('#student-run').click();
+      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+      await expect(page.locator('#student-state')).toContainText('must return bytes');
     },
   },
   {

@@ -142,7 +142,7 @@ export function kasiskiExamination(ciphertext: string, minSeqLength: number = 3)
       explanation += `   Column ${col + 1}: best shift = ${bestShift} → key letter '${keyChar}'\n`;
     }
 
-    explanation += `\n6. RECOVERED KEY: "${recoveredKey.join('')}"`;
+    explanation += `\n6. CANDIDATE KEY: "${recoveredKey.join('')}"`;
   }
 
   return {

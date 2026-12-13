@@ -11,6 +11,7 @@ import { letterFrequency, indexOfCoincidence, ENGLISH_FREQUENCIES } from './anal
 import { kasiskiExamination } from './analysis/kasiski.ts';
 import { crackCaesar } from './analysis/caesar-crack.ts';
 import { SCRIPTURE_REFERENCES, ERAS, FULL_ARC_REFLECTION, LESSONS_MAP } from './content/scripture.ts';
+import { readingSectionMarkup } from './reading';
 
 const app = document.getElementById('app')!;
 
@@ -18,6 +19,7 @@ const app = document.getElementById('app')!;
 const TABS: Array<{ id: string; name: string; year: string }> = [
   ...ERAS.map(e => ({ id: e.id, name: e.name, year: e.year })),
   { id: 'full-arc', name: 'Full Arc', year: '2,600 yrs' },
+  { id: 'challenge', name: 'Challenge', year: 'Python' },
 ];
 
 // ─── Build the full HTML ───
@@ -35,7 +37,10 @@ function buildApp(): void {
       </aside>
     </div>
 
-    <nav class="timeline-nav" role="tablist" aria-label="Cryptographic eras">
+    <aside class="challenge-callout"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+
+    <main id="main-content">
+    <nav class="timeline-nav" role="tablist" aria-label="Cryptographic eras and Challenge">
       ${TABS.map((t, i) => `<button
         role="tab"
         id="tab-${t.id}"
@@ -54,6 +59,16 @@ function buildApp(): void {
     <div id="panel-otp" class="era-panel" role="tabpanel" aria-labelledby="tab-otp" tabindex="0">${buildOTPPanel()}</div>
     <div id="panel-aes" class="era-panel" role="tabpanel" aria-labelledby="tab-aes" tabindex="0">${buildAESPanel()}</div>
     <div id="panel-full-arc" class="era-panel" role="tabpanel" aria-labelledby="tab-full-arc" tabindex="0">${buildFullArcPanel()}</div>
+    <div id="panel-challenge" class="era-panel" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0">
+      <section id="challenge" class="challenge-shell" aria-label="Challenge">
+        <p class="challenge-loading">Open this tab to load the Python Challenge.</p>
+      </section>
+    </div>
+    </main>
+
+    <section id="lecture-reading" class="reading-section" aria-labelledby="lecture-reading-title">
+      ${readingSectionMarkup()}
+    </section>
   `;
 
   initNavigation();
@@ -63,6 +78,8 @@ function buildApp(): void {
   initVigenere();
   initOTP();
   initAES();
+  initChallengeRoute();
+  document.documentElement.dataset.appReady = 'true';
 }
 
 // ─── Navigation (ARIA tabs pattern) ───
@@ -98,6 +115,40 @@ function initNavigation(): void {
       selectTab(tabs[next]);
     });
   });
+}
+
+// ─── Challenge routing and lazy shared-panel integration ───
+function initChallengeRoute(): void {
+  const panel = document.getElementById('challenge')!;
+  const tab = document.getElementById('tab-challenge') as HTMLButtonElement;
+  const callout = app.querySelector<HTMLAnchorElement>('.challenge-callout a')!;
+  let mounting: Promise<void> | undefined;
+
+  const mountChallenge = (): Promise<void> => {
+    if (mounting) return mounting;
+    mounting = import('./student-challenge').then(({ mountDeadSeaCipherChallenge }) => {
+      panel.replaceChildren();
+      mountDeadSeaCipherChallenge(panel);
+    });
+    return mounting;
+  };
+
+  const routeChallenge = (): void => {
+    if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+      history.replaceState(null, '', '#challenge');
+    }
+    if (location.hash === '#challenge' || location.hash.startsWith('#share=')) {
+      tab.click();
+      void mountChallenge().then(() => {
+        if (location.hash === '#challenge') panel.scrollIntoView({ block: 'start' });
+      });
+    }
+  };
+
+  callout.addEventListener('click', () => void mountChallenge());
+  tab.addEventListener('click', () => void mountChallenge());
+  window.addEventListener('hashchange', routeChallenge);
+  routeChallenge();
 }
 
 // ═══════════════════════════════════════
@@ -504,7 +555,7 @@ function buildVigenerePanel(): string {
 
     <div class="card attack-card">
       <h3>Kasiski Examination</h3>
-      <p class="note" style="margin-top:0;margin-bottom:0.5rem">Kasiski's insight: when the same plaintext lines up with the same slice of the repeating key, you get an <em>identical</em> ciphertext chunk. So the distance between two matching chunks is a multiple of the key length. Find several such gaps, take their common factor — that's the key length.</p>
+      <p class="note" style="margin-top:0;margin-bottom:0.5rem">Kasiski's insight: when the same plaintext lines up with the same slice of the repeating key, you get an <em>identical</em> ciphertext chunk. Distances between matching chunks can therefore be multiples of the key length. Factors shared by several gaps are candidates to test, not proof by themselves.</p>
       <button class="action-btn" id="vig-kasiski-btn">Run Kasiski Attack</button>
       <div id="vig-kasiski-viz" style="display:none">
         <div class="kasiski-strip-wrap" tabindex="0" role="region" aria-label="Ciphertext with repeated sequences highlighted and their spacings bracketed">
@@ -548,7 +599,7 @@ function initVigenere(): void {
 
   /**
    * Retire a previous Kasiski run. Its highlighted repeats, gap brackets,
-   * factor rows, "key length = N" and RECOVERED KEY were all derived from the
+   * factor rows, candidate length and candidate key were all derived from the
    * ciphertext that existed at the time; once the keyword or plaintext changes
    * they describe a message that is no longer on screen.
    */
@@ -681,7 +732,7 @@ function renderKasiskiViz(
     c.addEventListener('blur', () => spotlight(null));
   });
 
-  // Factoring: show each gap collapsing to the common factor = key length.
+  // Factoring: show the common factor selected as this example's candidate length.
   const gaps = brackets.map(b => b.spacing);
   const keyLen = result.probableKeyLength;
   const factorRows = brackets.map(b => {
@@ -695,15 +746,15 @@ function renderKasiskiViz(
   }).join('');
 
   factors.innerHTML = `
-    <p class="note" style="margin:0.75rem 0 0.4rem">Every gap shares a common factor. That shared factor is the key length:</p>
+    <p class="note" style="margin:0.75rem 0 0.4rem">These gaps share factors. The most frequent useful factor becomes a candidate length to test:</p>
     ${factorRows}
-    <div class="k-keylen">Common factor across the gaps → <strong>key length = ${keyLen}</strong>${gaps.length ? '' : ' (add more ciphertext for stronger evidence)'}. Each of the ${keyLen} columns is then a simple Caesar shift, cracked by frequency analysis — recovering the key <strong>"${result.repeatedSequences.length ? recoveredKeyFrom(result) : '…'}"</strong>.</div>
+    <div class="k-keylen">Shared-factor evidence → <strong>probable key length = ${keyLen}</strong>${gaps.length ? '' : ' (add more ciphertext for stronger evidence)'}. Treating that period as a hypothesis gives ${keyLen} Caesar columns; frequency analysis produces candidate key <strong>"${result.repeatedSequences.length ? candidateKeyFrom(result) : '…'}"</strong>.</div>
   `;
 }
 
-// Pull the recovered key out of the text explanation (kept spec-accurate in kasiski.ts).
-function recoveredKeyFrom(result: ReturnType<typeof kasiskiExamination>): string {
-  const m = result.explanation.match(/RECOVERED KEY: "([A-Z]+)"/);
+// Pull the candidate key out of the text explanation (kept spec-accurate in kasiski.ts).
+function candidateKeyFrom(result: ReturnType<typeof kasiskiExamination>): string {
+  const m = result.explanation.match(/CANDIDATE KEY: "([A-Z]+)"/);
   return m ? m[1] : '?';
 }
 
@@ -968,7 +1019,7 @@ function buildAESPanel(): string {
   return `
     <h2>AES-256-GCM — ${era.year}</h2>
     <p class="era-tagline">${era.tagline}</p>
-    <p class="why-today">This is the cipher securing your HTTPS connections, disk encryption, and messaging apps right now. It isn't magic — it's the whole arc paying off: counter mode fixes Vigenère's repetition, and an authentication tag fixes the "no integrity" flaw every earlier cipher shared. The two dates are two standards: AES is FIPS 197 (2001), while GCM arrived later as NIST SP 800-38D (2007).</p>
+    <p class="why-today">This panel combines two separate standards: AES is the block cipher defined by FIPS 197, while GCM is the authenticated-encryption mode defined by NIST SP 800-38D. Its counter construction avoids the repeating-key pattern shown earlier, and its authentication check rejects the modified ciphertext in this exercise. The panel does not model a complete web, storage, or messaging protocol.</p>
 
     <div class="card">
       <h3>Live AES-256-GCM Encryption</h3>
@@ -1005,7 +1056,7 @@ function buildAESPanel(): string {
 
     <div class="card">
       <h3>Peek Inside GCM</h3>
-      <p class="note" style="margin-top:0;margin-bottom:0.6rem">GCM is a stream cipher plus a checksum you can't forge. Encrypt above, then follow the flow: your passphrase is stretched into a 256-bit key, AES runs as a <strong>counter-mode keystream</strong> that XORs your plaintext (no repetition — that's the Vigenère fix), and the ciphertext is fed through <strong>GHASH</strong> to produce a 128-bit authentication tag (the integrity fix).</p>
+      <p class="note" style="margin-top:0;margin-bottom:0.6rem">GCM is an authenticated-encryption mode, not a generic checksum. Under its key, unique-IV and construction requirements, a receiver verifies the authentication tag before accepting the ciphertext. Encrypt above, then follow the flow: this exercise stretches your passphrase into a 256-bit key, AES produces the <strong>counter-mode keystream</strong>, and GHASH contributes to the 128-bit tag.</p>
       <div class="gcm-diagram" id="aes-gcm-diagram" role="img" aria-label="Schematic of AES-GCM: passphrase through PBKDF2 to key; plaintext XOR counter-mode keystream to ciphertext; ciphertext through GHASH to authentication tag">
         <div class="gcm-stage">
           <div class="gcm-box">Passphrase</div>

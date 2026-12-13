@@ -139,7 +139,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // The whole lab is injected by JS into an empty #app. Assert the structure
   // every scan relies on is really there, so no scan can pass over a shell.
   await expect(page.locator('.cl-hero-title')).toHaveText('Dead Sea Cipher');
-  await expect(page.locator('.timeline-nav button')).toHaveCount(6);
+  await expect(page.locator('.timeline-nav button')).toHaveCount(7);
   await expect(page.locator('#panel-atbash')).toHaveClass(/active/);
   await expect(page.locator('#atbash-output')).toHaveText('YZYVO');
   await expect(page.locator('#panel-atbash .scripture-card')).toHaveCount(3);

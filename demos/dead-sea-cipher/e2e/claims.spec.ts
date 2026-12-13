@@ -201,7 +201,7 @@ test('Caesar: the break verdict is retired when the ciphertext it described chan
 
 /* ---------------------------------------------------------------- Vigenère */
 
-test('Vigenère: Kasiski recovers the keyword and every bracketed gap divides the reported key length', async ({
+test('Vigenère: Kasiski ranks the used keyword and every bracketed gap supports the candidate length', async ({
   page,
 }) => {
   await page.goto('.');
@@ -242,14 +242,14 @@ test('Vigenère: Kasiski recovers the keyword and every bracketed gap divides th
     expect(Number(factor)).toBe(keyLength);
   }
 
-  // The recovered key is the one that was actually used, and the collapsed
+  // The candidate key is the one that was actually used for this fixture, and the collapsed
   // step-by-step report the README promises backs the visual with the same
   // numbers rather than a second, independently computed answer.
-  await expect(factors).toContainText(`recovering the key "${keyword}"`);
+  await expect(factors).toContainText(`candidate key "${keyword}"`);
   await page.locator('.kasiski-details summary').click();
   const report = page.locator('#vig-kasiski-output');
   await expect(report).toBeVisible();
-  await expect(report).toContainText(`RECOVERED KEY: "${keyword}"`);
+  await expect(report).toContainText(`CANDIDATE KEY: "${keyword}"`);
   await expect(report).toContainText(`PROBABLE KEY LENGTH: ${keyLength}`);
   await expect(report).toContainText(`COLUMN ANALYSIS (key length = ${keyLength})`);
   // One column per key letter, and the letters spell the recovered key.
@@ -841,7 +841,7 @@ test('every era tab reaches its panel and only one panel is ever shown', async (
   const tabs = await page.locator('.timeline-nav button').evaluateAll((nodes) =>
     nodes.map((node) => (node as HTMLElement).dataset.era!),
   );
-  expect(tabs).toEqual(['atbash', 'caesar', 'vigenere', 'otp', 'aes', 'full-arc']);
+  expect(tabs).toEqual(['atbash', 'caesar', 'vigenere', 'otp', 'aes', 'full-arc', 'challenge']);
 
   for (const era of tabs) {
     await openEra(page, era);
@@ -856,7 +856,7 @@ test('every era tab reaches its panel and only one panel is ever shown', async (
   await expect(page.locator('#tab-caesar')).toBeFocused();
   await expect(page.locator('#panel-caesar')).toBeVisible();
   await page.keyboard.press('End');
-  await expect(page.locator('#panel-full-arc')).toBeVisible();
+  await expect(page.locator('#panel-challenge')).toBeVisible();
   await page.keyboard.press('Home');
   await expect(page.locator('#panel-atbash')).toBeVisible();
 });
