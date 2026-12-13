@@ -30,6 +30,7 @@ test.describe('Python Challenge', () => {
     await page.goto('.');
     await expect(page.locator('html')).toHaveAttribute('data-app-ready', 'true');
     await expect(page.locator('.cl-hero + .challenge-callout a')).toHaveText('🎯 Challenge — write your own attack in Python and measure it →');
+    await expect(page.locator('#tab-challenge')).toHaveText('Challenge');
     await expect(page.locator('.timeline-nav [role="tab"]').last()).toHaveText(/Challenge/);
     await expect(page.locator('.era-panel').last()).toHaveId('panel-challenge');
     expect(pythonRequests).toEqual([]);

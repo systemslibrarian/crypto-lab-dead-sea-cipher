@@ -19,7 +19,7 @@ const app = document.getElementById('app')!;
 const TABS: Array<{ id: string; name: string; year: string }> = [
   ...ERAS.map(e => ({ id: e.id, name: e.name, year: e.year })),
   { id: 'full-arc', name: 'Full Arc', year: '2,600 yrs' },
-  { id: 'challenge', name: 'Challenge', year: 'Python' },
+  { id: 'challenge', name: 'Challenge', year: '' },
 ];
 
 // ─── Build the full HTML ───
@@ -49,7 +49,7 @@ function buildApp(): void {
         aria-selected="${i === 0 ? 'true' : 'false'}"
         tabindex="${i === 0 ? '0' : '-1'}"
         class="${i === 0 ? 'active' : ''}">
-        ${t.name}<span class="tab-year">${t.year}</span>
+        ${t.name}${t.year ? `<span class="tab-year">${t.year}</span>` : ''}
       </button>`).join('')}
     </nav>
 
