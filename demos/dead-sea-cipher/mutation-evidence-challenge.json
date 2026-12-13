@@ -1,0 +1,31 @@
+{
+  "recordedAt": "2026-12-13T11:55:40.878Z",
+  "tier": "A",
+  "baselinePassed": true,
+  "baselineArtifactSha256": "f2e0b68dabaf2805cca744753aa2dfe9fd0a7c226e54b443d63b49261a1a474b",
+  "sourceSha256": "720467dba7051c957c2cfc17b3875c158fed499b5ec93175627403d3e209bc3c",
+  "mutations": [
+    {
+      "name": "exact multiplier condition inverted",
+      "owner": "accepts only the exact two-byte key and its held-out decryption",
+      "mutantArtifactSha256": "5e438e688353600b4d430fa9ccdde37a7dabc18f8b7d1806782f1b12607c089d",
+      "killed": true,
+      "restoredArtifactSha256": "f2e0b68dabaf2805cca744753aa2dfe9fd0a7c226e54b443d63b49261a1a474b"
+    },
+    {
+      "name": "exact shift condition inverted",
+      "owner": "accepts only the exact two-byte key and its held-out decryption",
+      "mutantArtifactSha256": "1eafaa4fa95f78f263fd27751d8b1d17cf69bb4832db2a9c205233e24f62c1c7",
+      "killed": true,
+      "restoredArtifactSha256": "f2e0b68dabaf2805cca744753aa2dfe9fd0a7c226e54b443d63b49261a1a474b"
+    },
+    {
+      "name": "held-out decryption condition inverted",
+      "owner": "accepts only the exact two-byte key and its held-out decryption",
+      "mutantArtifactSha256": "c3293f0f64e81559f1f4be71306446f32476d3a64358983545b410f9f3d3c114",
+      "killed": true,
+      "restoredArtifactSha256": "f2e0b68dabaf2805cca744753aa2dfe9fd0a7c226e54b443d63b49261a1a474b"
+    }
+  ],
+  "restored": true
+}
