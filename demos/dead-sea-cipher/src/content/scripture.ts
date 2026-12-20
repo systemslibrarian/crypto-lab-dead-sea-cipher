@@ -93,9 +93,9 @@ export const ERAS: EraInfo[] = [
     name: 'AES-256-GCM',
     year: '2001 / 2007',
     tagline: '2,600 years of cryptographic lessons in one algorithm',
-    fatalFlaw: 'None known — relies on computational hardness. Quantum computing (Grover\'s algorithm) reduces effective key space to 128 bits, still considered secure.',
+    fatalFlaw: 'AES-256 relies on computational security. A theoretical quantum speedup for key search does not demonstrate a practical attack.',
     whatItFixed: 'Practical key size, authenticated encryption (integrity + confidentiality), standardized by NIST.',
-    whatNextFixed: 'Post-quantum cryptography is the next frontier.',
+    whatNextFixed: 'Quantum computers already exist. Q-Day would require one capable of breaking widely used public-key systems such as RSA. That would not by itself defeat AES.',
   },
 ];
 
