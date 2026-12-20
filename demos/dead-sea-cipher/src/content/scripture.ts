@@ -95,7 +95,7 @@ export const ERAS: EraInfo[] = [
     tagline: '2,600 years of cryptographic lessons in one algorithm',
     fatalFlaw: 'AES-256 relies on computational security. A theoretical quantum speedup for key search does not demonstrate a practical attack.',
     whatItFixed: 'Practical key size, authenticated encryption (integrity + confidentiality), standardized by NIST.',
-    whatNextFixed: 'Quantum computers already exist. Q-Day would require one capable of breaking widely used public-key systems such as RSA. That would not by itself defeat AES.',
+    whatNextFixed: 'Quantum computers already exist. A fault-tolerant machine can still be too small or slow for Q-Day, when a quantum computer could break a deployed public-key system such as RSA. That would not by itself defeat AES.',
   },
 ];
 
