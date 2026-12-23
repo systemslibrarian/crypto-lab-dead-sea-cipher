@@ -67,7 +67,7 @@ export const READING_DATA = {
       { paper: 'shannon', why: 'The secrecy-system framework supplies the boundary between historical frequency attacks, perfect secrecy and computational constructions.' },
     ],
     challenge: [
-      { paper: 'shannon', why: 'The language-statistics analysis motivates exhaustive affine-key ranking while keeping the result scoped to this declared toy distribution.' },
+      { paper: 'shannon', why: 'Background: Shannon’s theory of secrecy systems explains why the statistics of a language help an attacker who can try the keys.' },
     ],
   },
   labels: {

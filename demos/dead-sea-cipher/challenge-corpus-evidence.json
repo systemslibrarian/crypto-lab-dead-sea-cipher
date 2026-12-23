@@ -1,8 +1,21 @@
 {
-  "recordedAt": "2026-12-13T11:42:22.069Z",
-  "messages": 10,
-  "keysPerMessage": 312,
-  "casesChecked": 3120,
-  "uniqueExactRecoveries": 3120,
-  "minimumSecondPlaceChiSquareMargin": 250.965867
+  "recordedAt": "2026-12-23T14:12:40.117Z",
+  "paragraphs": 10,
+  "wordListWords": 518,
+  "differentWords": 296,
+  "minimumLetters": 300,
+  "keys": 312,
+  "seed": 1592635390,
+  "samples": 1000000,
+  "failures": 0,
+  "ties": 0,
+  "lettersPerText": {
+    "min": 300,
+    "max": 313
+  },
+  "wordsPerText": {
+    "min": 42,
+    "max": 82
+  },
+  "minimumSecondPlaceChiSquareMargin": 96.947066
 }

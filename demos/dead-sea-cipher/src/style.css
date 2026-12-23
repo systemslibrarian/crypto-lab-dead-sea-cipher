@@ -582,6 +582,15 @@ html[data-theme='light'] .k5 { color: #1a6b6e; } html[data-theme='light'] .k-cha
 }
 .challenge-callout a:hover { text-decoration: underline; }
 .challenge-shell { scroll-margin-top: 5rem; }
+/* The panel draws on --bg-card like the lab's cards, so it gets their frame and
+   padding; without it the title and intro touch the edge of the dark box. */
+#challenge.student-workspace {
+  padding: clamp(.85rem, 3vw, 1.25rem);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+/* Coding fonts can draw ->, <= and == as one sign that a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 .challenge-loading { color: var(--text-secondary); }
 .student-workspace {
   --surface: var(--bg-card);

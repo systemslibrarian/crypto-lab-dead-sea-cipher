@@ -1,6 +1,7 @@
-/** Tier A mutations: invert each independent exact-recovery condition. Every
- * mutant must build, change the production artifact, fail its named owner and
- * restore the exact clean source and artifact in an isolated copy. */
+/** Tier A mutations: break each part of the win rule, each limit, each parsing
+ * rule and each kind of fresh randomness. Every mutant must build, change the
+ * production artifact, fail its named owner test and restore the exact clean
+ * source and artifact in an isolated copy. */
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -12,23 +13,90 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const temporary = mkdtempSync(join(tmpdir(), 'dead-sea-cipher-challenge-mutation-'));
 const sourceFile = 'src/challenge/affine-recovery.ts';
 const testFile = 'src/challenge/affine-recovery.test.ts';
-const owner = 'accepts only the exact two-byte key and its held-out decryption';
+const exact = 'accepts only the exact two-byte key and its held-out decryption';
+const fresh = 'draws a fresh key and a fresh text with crypto randomness in every game';
+const shortcut = 'defeats the known-paragraph shortcut: no game text starts like a public paragraph';
+const malformed = 'fails closed on malformed calls, return types and widths';
+const budget = 'refuses a second challenge call';
 const original = readFileSync(join(root, sourceFile), 'utf8');
 const mutations = [
   {
     name: 'exact multiplier condition inverted',
+    owner: exact,
     before: 'const exactMultiplier = candidate[0] === key.a;',
     after: 'const exactMultiplier = candidate[0] !== key.a;',
   },
   {
     name: 'exact shift condition inverted',
+    owner: exact,
     before: 'const exactShift = candidate[1] === key.b;',
     after: 'const exactShift = candidate[1] !== key.b;',
   },
   {
     name: 'held-out decryption condition inverted',
+    owner: exact,
     before: 'const heldOutMatches = heldOutPlaintext === HELD_OUT_TEXT;',
     after: 'const heldOutMatches = heldOutPlaintext !== HELD_OUT_TEXT;',
+  },
+  {
+    name: 'the same key in every game',
+    owner: fresh,
+    before: "const key = AFFINE_KEYS[pickIndex(platform, AFFINE_KEYS.length, 'key')]!;",
+    after: "const key = AFFINE_KEYS[0 * pickIndex(platform, AFFINE_KEYS.length, 'key')]!;",
+  },
+  {
+    name: 'texts shorter than 300 letters',
+    owner: fresh,
+    before: 'while (letters < AFFINE_MIN_LETTERS) {',
+    after: 'while (letters < 30) {',
+  },
+  {
+    name: 'words in the order of the public paragraphs',
+    owner: shortcut,
+    before: "const word = AFFINE_CHALLENGE_WORDS[pickIndex(platform, AFFINE_CHALLENGE_WORDS.length, 'word')]!;",
+    after: 'const word = AFFINE_CHALLENGE_WORDS[words.length % AFFINE_CHALLENGE_WORDS.length]!;',
+  },
+  {
+    name: 'Math.random instead of crypto randomness',
+    owner: fresh,
+    before: 'const word = crypto.getRandomValues(new Uint32Array(1))[0]!;',
+    after: 'const word = Math.floor(Math.random() * 0x1_0000_0000);',
+  },
+  {
+    name: 'a second challenge call allowed',
+    owner: budget,
+    before: 'budget: 1,',
+    after: 'budget: 2,',
+  },
+  {
+    name: 'challenge() without None accepted',
+    owner: malformed,
+    before: 'if (argument !== null) throw',
+    after: 'if (argument === undefined) throw',
+  },
+  {
+    name: 'a list accepted as the answer',
+    owner: malformed,
+    before: 'if (!(raw instanceof Uint8Array)) {',
+    after: 'if (Array.isArray(raw)) raw = Uint8Array.from(raw as number[]);\n  if (!(raw instanceof Uint8Array)) {',
+  },
+  {
+    name: 'three bytes accepted',
+    owner: malformed,
+    before: 'if (raw.length !== 2) {',
+    after: 'if (raw.length < 2) {',
+  },
+  {
+    name: 'an even multiplier accepted',
+    owner: malformed,
+    before: 'if (!validA().includes(raw[0]!)) {',
+    after: 'if (!validA().includes(raw[0]!) && raw[0] !== 2) {',
+  },
+  {
+    name: 'shift 26 accepted',
+    owner: malformed,
+    before: 'if (raw[1]! >= 26) {',
+    after: 'if (raw[1]! > 26) {',
   },
 ];
 
@@ -74,7 +142,7 @@ const evidence = {
   baselinePassed: false,
   baselineArtifactSha256: '',
   sourceSha256: createHash('sha256').update(original).digest('hex'),
-  mutations: mutations.map(({ name }) => ({ name, owner, mutantArtifactSha256: '', killed: false, restoredArtifactSha256: '' })),
+  mutations: mutations.map(({ name, owner }) => ({ name, owner, mutantArtifactSha256: '', killed: false, restoredArtifactSha256: '' })),
   restored: false,
 };
 
@@ -97,7 +165,7 @@ try {
     }
     const mutantTest = focusedTest();
     const output = mutantTest.stdout + mutantTest.stderr;
-    if (mutantTest.status === 0 || !output.includes(owner) || !/AssertionError|expected .* to/.test(output)) {
+    if (mutantTest.status === 0 || !output.includes(mutation.owner) || !/AssertionError|expected .* to/.test(output)) {
       throw new Error(`${mutation.name}: named owner did not kill mutant\n${output}`);
     }
     record.killed = true;
@@ -115,7 +183,7 @@ try {
     && evidence.mutations.every((mutation) => mutation.killed && mutation.restoredArtifactSha256 === evidence.baselineArtifactSha256);
   if (!evidence.restored) throw new Error('final restoration did not return exact source, artifact and passing owner');
   writeFileSync(join(root, 'mutation-evidence-challenge.json'), `${JSON.stringify(evidence, null, 2)}\n`);
-  for (const mutation of evidence.mutations) console.log(`KILLED: ${mutation.name} (${owner}); exact artifact restored.`);
+  for (const mutation of evidence.mutations) console.log(`KILLED: ${mutation.name} (${mutation.owner}); exact artifact restored.`);
 } finally {
   rmSync(temporary, { recursive: true, force: true });
 }

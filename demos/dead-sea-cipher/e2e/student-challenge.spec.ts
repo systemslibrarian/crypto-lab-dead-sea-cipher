@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
+import corpus from '../python/fixtures/affine-corpus.json' with { type: 'json' };
+
 async function enter(page: Page): Promise<void> {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./#challenge');
@@ -59,7 +61,78 @@ test.describe('Python Challenge', () => {
     await loadWorked(page);
     expect(await runBatch(page, 20)).toBe(20);
     await expect(page.locator('#student-trial')).toContainText(/exact affine key recovered/i);
-    await expect(page.locator('#student-stat-explanation')).toContainText('fresh valid key');
+    await expect(page.locator('#student-stat-explanation')).toContainText('new random key and a new random text of at least 300 letters');
+  });
+
+  test('the public paragraphs do not give the key away: the page never encrypts a whole paragraph', async ({ page }) => {
+    await enter(page);
+    // A program that knows the ten paragraphs looks for one whose first letters fit the ciphertext under some key.
+    const paragraphs = JSON.stringify(corpus.map((text) => text.replace(/[^A-Z]/g, '').slice(0, 24)));
+    const source = [
+      `PREFIXES = ${paragraphs}`,
+      'def recover(oracle) -> bytes:',
+      '    letters = "".join(ch for ch in oracle.challenge(None) if ch.isalpha())[:24]',
+      '    for p in PREFIXES:',
+      '        for a in (1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25):',
+      '            for b in range(26):',
+      '                if "".join(chr(65 + (a * (ord(c) - 65) + b) % 26) for c in p) == letters:',
+      '                    return bytes([a, b])',
+      "    raise ValueError('no paragraph fits')",
+      '',
+    ].join('\n');
+    await page.locator('#student-code').fill(source);
+    await page.locator('#student-run').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+    await expect(page.locator('#student-state')).toContainText('no paragraph fits');
+    await expect(page.locator('#student-wins')).toHaveText('0');
+  });
+
+  test('a second call, a wrong argument and a wrong number of bytes end the run with the words the student sees', async ({ page }) => {
+    test.setTimeout(600_000);
+    await enter(page);
+    for (const [source, message] of [
+      ['def recover(oracle) -> bytes:\n    oracle.challenge(None)\n    try:\n        oracle.challenge(None)\n    except Exception:\n        pass\n    return bytes([7, 3])\n',
+        'Over budget: this game allows 1 oracle call, and your program made call number 2 (oracle.challenge).'],
+      ['def recover(oracle) -> bytes:\n    oracle.challenge()\n    return bytes([7, 3])\n', 'Call challenge(None).'],
+      ['def recover(oracle) -> bytes:\n    oracle.challenge(None)\n    return bytes([7, 3, 0])\n', 'recover(oracle) must return exactly two bytes [a, b]; received 3.'],
+      ['def recover(oracle) -> bytes:\n    oracle.challenge(None)\n    return bytes([7, 26])\n', 'The second byte b must be an integer from 0 through 25.'],
+    ] as const) {
+      await page.locator('#student-code').fill(source);
+      await page.locator('#student-run').click();
+      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+      await expect(page.locator('#student-state')).toContainText(message);
+      await expect(page.locator('#student-wins')).toHaveText('0');
+    }
+  });
+
+  test('keyboard and callout open the Challenge, and other tabs take #challenge out of the address', async ({ page }) => {
+    await page.goto('.');
+    await expect(page.locator('html')).toHaveAttribute('data-app-ready', 'true');
+    await page.locator('#tab-atbash').focus();
+    await page.keyboard.press('End');
+    await expect(page.locator('#tab-challenge')).toBeFocused();
+    await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
+    await expect(page).toHaveURL(/#challenge$/);
+    await page.locator('#tab-caesar').click();
+    await expect(page.locator('#panel-caesar')).toBeVisible();
+    expect(new URL(page.url()).hash).toBe('');
+    await page.locator('.challenge-callout a').click();
+    await expect(page.locator('#tab-challenge')).toHaveAttribute('aria-selected', 'true');
+    await expect(page).toHaveURL(/#challenge$/);
+    // The address already ends in #challenge: the callout must still open the tab.
+    await page.locator('#tab-caesar').focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.locator('#panel-atbash')).toBeVisible();
+    await page.evaluate(() => history.replaceState(null, '', '#challenge'));
+    await page.locator('.challenge-callout a').click();
+    await expect(page.locator('#tab-challenge')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#panel-challenge')).toBeVisible();
+    await expect(page.locator('#student-code')).toBeVisible();
+    // The program in the editor survives a change of tab.
+    await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    return bytes([7, 3])\n');
+    await page.locator('#tab-otp').click();
+    await page.locator('#tab-challenge').click();
+    await expect(page.locator('#student-code')).toHaveValue('def recover(oracle) -> bytes:\n    return bytes([7, 3])\n');
   });
 
   test('edits retire results, no-op events preserve them, reruns are fresh, and duplicate submissions are ignored', async ({ page }) => {

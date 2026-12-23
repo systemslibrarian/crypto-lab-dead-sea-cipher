@@ -96,6 +96,8 @@ function initNavigation(): void {
     app.querySelectorAll('.era-panel').forEach(p => p.classList.remove('active'));
     document.getElementById(`panel-${tab.dataset.era!}`)!.classList.add('active');
     if (moveFocus) tab.focus();
+    // Mouse and keyboard selection alike: the Challenge route listens for this.
+    app.dispatchEvent(new CustomEvent('era-select', { detail: tab.dataset.era! }));
   }
 
   tabs.forEach((tab, i) => {
@@ -123,6 +125,7 @@ function initChallengeRoute(): void {
   const tab = document.getElementById('tab-challenge') as HTMLButtonElement;
   const callout = app.querySelector<HTMLAnchorElement>('.challenge-callout a')!;
   let mounting: Promise<void> | undefined;
+  const challengeHash = (): boolean => location.hash === '#challenge' || location.hash.startsWith('#share=');
 
   const mountChallenge = (): Promise<void> => {
     if (mounting) return mounting;
@@ -137,7 +140,7 @@ function initChallengeRoute(): void {
     if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
       history.replaceState(null, '', '#challenge');
     }
-    if (location.hash === '#challenge' || location.hash.startsWith('#share=')) {
+    if (challengeHash()) {
       tab.click();
       void mountChallenge().then(() => {
         if (location.hash === '#challenge') panel.scrollIntoView({ block: 'start' });
@@ -145,8 +148,23 @@ function initChallengeRoute(): void {
     }
   };
 
-  callout.addEventListener('click', () => void mountChallenge());
-  tab.addEventListener('click', () => void mountChallenge());
+  // The Challenge tab, opened by mouse or keyboard, loads the panel and puts
+  // #challenge in the address; any other tab takes it out again.
+  app.addEventListener('era-select', (event) => {
+    if ((event as CustomEvent<string>).detail === 'challenge') {
+      void mountChallenge();
+      if (!challengeHash()) history.replaceState(null, '', '#challenge');
+    } else if (challengeHash()) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  });
+  // The callout opens the Challenge also when the address already ends in #challenge.
+  callout.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== '#challenge') history.pushState(null, '', '#challenge');
+    routeChallenge();
+  });
   window.addEventListener('hashchange', routeChallenge);
   routeChallenge();
 }

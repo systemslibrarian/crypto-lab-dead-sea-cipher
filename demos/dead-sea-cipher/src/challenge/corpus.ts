@@ -1,8 +1,10 @@
 /**
- * Long ASCII teaching messages selected before implementation. The retained
- * corpus is accepted only if scripts/derive-challenge-corpus.mjs independently
- * proves that ordinary English chi-square ranking uniquely recovers all 312
- * affine keys for every message.
+ * Ten teaching paragraphs. They are the Challenge's word list, not its
+ * messages: a game never encrypts a whole paragraph, because the paragraphs
+ * are public and a known message gives the key away without any statistics.
+ * Each game draws fresh random words from AFFINE_CHALLENGE_WORDS instead
+ * (see affine-recovery.ts), and scripts/derive-challenge-corpus.mjs measures
+ * how often chi-square ranking finds the key on such texts.
  */
 export const AFFINE_CHALLENGE_PLAINTEXTS = [
   'THE HISTORY OF SECRET WRITING IS A HISTORY OF PATTERNS. A LETTER SUBSTITUTION MAY HIDE THE WORDS FROM A CASUAL READER, YET THE LANGUAGE STILL LEAVES ITS SHAPE BEHIND. COMMON LETTERS REMAIN COMMON, RARE LETTERS REMAIN RARE, AND A PATIENT ANALYST CAN TEST EVERY SMALL KEY UNTIL THE ORDINARY RHYTHM OF ENGLISH RETURNS.',
@@ -16,3 +18,9 @@ export const AFFINE_CHALLENGE_PLAINTEXTS = [
   'LANGUAGE STATISTICS BECOME MORE STABLE AS A SAMPLE GROWS. SHORT PHRASES MAY OVERUSE AN UNUSUAL LETTER AND MISLEAD A FREQUENCY SCORE, SO THIS CHALLENGE DECLARES A CURATED POOL OF LONG PROSE. AN INDEPENDENT EXHAUSTIVE CHECK COVERS EVERY MESSAGE AND EVERY VALID AFFINE KEY BEFORE THE BROWSER IS ALLOWED TO CLAIM EXACT RECOVERY.',
   'THE PURPOSE OF A TOY CIPHER IS TO MAKE A MECHANISM SMALL ENOUGH TO INSPECT WITHOUT PRETENDING THAT THE TOY REPRESENTS PRODUCTION SECURITY. STUDENTS CAN READ THE ORACLE CONTRACT, WRITE THEIR OWN PYTHON, RUN MULTIPLE TRIALS, AND SEE WHETHER THE RETURNED KEY REALLY DECRYPTS A HELD OUT CHECK AS WELL AS THE DISPLAYED CHALLENGE.',
 ] as const;
+
+/** Every word of the ten paragraphs, in order, repeats included (518 words, 296 different). */
+export const AFFINE_CHALLENGE_WORDS: readonly string[] = AFFINE_CHALLENGE_PLAINTEXTS.flatMap((text) => text.match(/[A-Z]+/g) ?? []);
+
+/** A game's text has at least this many letters. */
+export const AFFINE_MIN_LETTERS = 300;

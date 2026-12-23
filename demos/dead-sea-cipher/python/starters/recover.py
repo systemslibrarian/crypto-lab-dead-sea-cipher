@@ -1,6 +1,9 @@
 def recover(oracle) -> bytes:
+    # One call per game. It returns the ciphertext: capital letters A-Z and spaces.
     ciphertext = oracle.challenge(None)
+    # The twelve multipliers a that can be undone modulo 26. The shift b is 0 to 25.
     valid_multipliers = (1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25)
+    # How often each letter appears in ordinary English text, in percent.
     english_percent = {
         "A": 8.167, "B": 1.492, "C": 2.782, "D": 4.253,
         "E": 12.702, "F": 2.228, "G": 2.015, "H": 6.094,
@@ -10,6 +13,7 @@ def recover(oracle) -> bytes:
         "U": 2.758, "V": 0.978, "W": 2.360, "X": 0.150,
         "Y": 1.974, "Z": 0.074,
     }
-    # TODO: decrypt and score every (a, b), then return the unique best pair.
+    # TODO: find the key (a, b) whose decryption looks most like English.
     _ = (ciphertext, valid_multipliers, english_percent)
+    # Answer with two bytes, the multiplier first: bytes([a, b]).
     return bytes([1, 0])

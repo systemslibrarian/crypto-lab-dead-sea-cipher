@@ -1,30 +1,100 @@
 {
-  "recordedAt": "2026-12-13T11:55:40.878Z",
+  "recordedAt": "2026-12-23T14:59:48.913Z",
   "tier": "A",
   "baselinePassed": true,
-  "baselineArtifactSha256": "f2e0b68dabaf2805cca744753aa2dfe9fd0a7c226e54b443d63b49261a1a474b",
-  "sourceSha256": "720467dba7051c957c2cfc17b3875c158fed499b5ec93175627403d3e209bc3c",
+  "baselineArtifactSha256": "844ae5597f5377b12c6cdcbbf307d2444ae02242c3d159a249f549416a63f9e1",
+  "sourceSha256": "0d74dd5fcc22c483109729660d4db34403a55b45bed029b799a200167ef15fa3",
   "mutations": [
     {
       "name": "exact multiplier condition inverted",
       "owner": "accepts only the exact two-byte key and its held-out decryption",
-      "mutantArtifactSha256": "5e438e688353600b4d430fa9ccdde37a7dabc18f8b7d1806782f1b12607c089d",
+      "mutantArtifactSha256": "cacdd8582fd772235144e41e3791b9fdaa8106848cc23c550603f9c984859a5e",
       "killed": true,
-      "restoredArtifactSha256": "f2e0b68dabaf2805cca744753aa2dfe9fd0a7c226e54b443d63b49261a1a474b"
+      "restoredArtifactSha256": "844ae5597f5377b12c6cdcbbf307d2444ae02242c3d159a249f549416a63f9e1"
     },
     {
       "name": "exact shift condition inverted",
       "owner": "accepts only the exact two-byte key and its held-out decryption",
-      "mutantArtifactSha256": "1eafaa4fa95f78f263fd27751d8b1d17cf69bb4832db2a9c205233e24f62c1c7",
+      "mutantArtifactSha256": "af31b4b61d22b85eb6bf9832e1c50af3f643b02ca036aa4766eff0b4e1abae2a",
       "killed": true,
-      "restoredArtifactSha256": "f2e0b68dabaf2805cca744753aa2dfe9fd0a7c226e54b443d63b49261a1a474b"
+      "restoredArtifactSha256": "844ae5597f5377b12c6cdcbbf307d2444ae02242c3d159a249f549416a63f9e1"
     },
     {
       "name": "held-out decryption condition inverted",
       "owner": "accepts only the exact two-byte key and its held-out decryption",
-      "mutantArtifactSha256": "c3293f0f64e81559f1f4be71306446f32476d3a64358983545b410f9f3d3c114",
+      "mutantArtifactSha256": "32ffed63eecabfec856f8cf2de8a3d053543253ff8b627eaa71cecc1ea4f6459",
       "killed": true,
-      "restoredArtifactSha256": "f2e0b68dabaf2805cca744753aa2dfe9fd0a7c226e54b443d63b49261a1a474b"
+      "restoredArtifactSha256": "844ae5597f5377b12c6cdcbbf307d2444ae02242c3d159a249f549416a63f9e1"
+    },
+    {
+      "name": "the same key in every game",
+      "owner": "draws a fresh key and a fresh text with crypto randomness in every game",
+      "mutantArtifactSha256": "52d325e64ab45f6a8c4fd99b1a84591dd54fde2068dfcc6af0d6dcb956279766",
+      "killed": true,
+      "restoredArtifactSha256": "844ae5597f5377b12c6cdcbbf307d2444ae02242c3d159a249f549416a63f9e1"
+    },
+    {
+      "name": "texts shorter than 300 letters",
+      "owner": "draws a fresh key and a fresh text with crypto randomness in every game",
+      "mutantArtifactSha256": "45ee8d4a11b4cdd3b39019d5ee6b74315c805bac7cac441220619bc64430e62d",
+      "killed": true,
+      "restoredArtifactSha256": "844ae5597f5377b12c6cdcbbf307d2444ae02242c3d159a249f549416a63f9e1"
+    },
+    {
+      "name": "words in the order of the public paragraphs",
+      "owner": "defeats the known-paragraph shortcut: no game text starts like a public paragraph",
+      "mutantArtifactSha256": "e117168eab6fe2cef8123a683c0f7068595c2e3590149256716b5d495e5d88c8",
+      "killed": true,
+      "restoredArtifactSha256": "844ae5597f5377b12c6cdcbbf307d2444ae02242c3d159a249f549416a63f9e1"
+    },
+    {
+      "name": "Math.random instead of crypto randomness",
+      "owner": "draws a fresh key and a fresh text with crypto randomness in every game",
+      "mutantArtifactSha256": "10177ce1ceda44b70437338ecef680f0ce9d6f2d103f7276c96a866e414481d7",
+      "killed": true,
+      "restoredArtifactSha256": "844ae5597f5377b12c6cdcbbf307d2444ae02242c3d159a249f549416a63f9e1"
+    },
+    {
+      "name": "a second challenge call allowed",
+      "owner": "refuses a second challenge call",
+      "mutantArtifactSha256": "c7eab8a7a80246163ac7eca7aef42dc5bcc653043ef81678b7de26bac591aaca",
+      "killed": true,
+      "restoredArtifactSha256": "844ae5597f5377b12c6cdcbbf307d2444ae02242c3d159a249f549416a63f9e1"
+    },
+    {
+      "name": "challenge() without None accepted",
+      "owner": "fails closed on malformed calls, return types and widths",
+      "mutantArtifactSha256": "077b70d99ee7d47d4d7706058fe408f62279126e9b5c12d00ee575398072a2a0",
+      "killed": true,
+      "restoredArtifactSha256": "844ae5597f5377b12c6cdcbbf307d2444ae02242c3d159a249f549416a63f9e1"
+    },
+    {
+      "name": "a list accepted as the answer",
+      "owner": "fails closed on malformed calls, return types and widths",
+      "mutantArtifactSha256": "3d5b68604cd0e5de28673e4fd44fc0d588d797296aae09ed9e9b8ea972eb55b6",
+      "killed": true,
+      "restoredArtifactSha256": "844ae5597f5377b12c6cdcbbf307d2444ae02242c3d159a249f549416a63f9e1"
+    },
+    {
+      "name": "three bytes accepted",
+      "owner": "fails closed on malformed calls, return types and widths",
+      "mutantArtifactSha256": "aec4000012cfb6a08564ef27426f77a0854a672510f92ce86a7a5db071a74a9b",
+      "killed": true,
+      "restoredArtifactSha256": "844ae5597f5377b12c6cdcbbf307d2444ae02242c3d159a249f549416a63f9e1"
+    },
+    {
+      "name": "an even multiplier accepted",
+      "owner": "fails closed on malformed calls, return types and widths",
+      "mutantArtifactSha256": "ff3d1bda94e76a20abc7e5505c3f29529b09726611e382c1538a8e40bfc2e3a4",
+      "killed": true,
+      "restoredArtifactSha256": "844ae5597f5377b12c6cdcbbf307d2444ae02242c3d159a249f549416a63f9e1"
+    },
+    {
+      "name": "shift 26 accepted",
+      "owner": "fails closed on malformed calls, return types and widths",
+      "mutantArtifactSha256": "a1cc7aba1548e4c21880637d93fe3e5bd1b4706782e804c92b5c7969afe83c61",
+      "killed": true,
+      "restoredArtifactSha256": "844ae5597f5377b12c6cdcbbf307d2444ae02242c3d159a249f549416a63f9e1"
     }
   ],
   "restored": true
