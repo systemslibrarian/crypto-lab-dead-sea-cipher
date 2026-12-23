@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-13",
-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 13 December 2026 Crossref or DataCite check already recorded in this repository. No new lookup was made when this file was written.",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 13 December 2026 Crossref or DataCite check already recorded in this repository. No new lookup was made when this file was written. The records whose metadataSource is an OpenAlex URL were added on 23 December 2026 from that OpenAlex lookup.",
   "records": [
     {
       "doi": "10.1002/j.1538-7305.1949.tb00928.x",
@@ -17,6 +17,21 @@
       "checkedUtc": "2026-12-13"
     },
     {
+      "doi": "10.1080/0161-118691861001",
+      "title": "THE AUTOMATED CRYPTANALYSIS OF SUBSTITUTION CIPHERS",
+      "authors": [
+        "JOHN M. CARROLL",
+        "STEVE MARTIN"
+      ],
+      "year": 1986,
+      "venue": "Cryptologia, vol. 10, no. 4",
+      "pages": "193-209",
+      "catalogId": "CL24852",
+      "citation": "John M. Carroll and Steve Martin, “The Automated Cryptanalysis of Substitution Ciphers,” Cryptologia, vol. 10, no. 4, 1986, pp. 193–209.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-118691861001",
+      "checkedUtc": "2026-12-23"
+    },
+    {
       "doi": "10.1080/01611194.2011.583711",
       "title": "Frank Miller: Inventor of the One-Time Pad",
       "authors": [
@@ -29,6 +44,23 @@
       "citation": "Steven M. Bellovin, “Frank Miller: Inventor of the One-Time Pad,” Cryptologia, vol. 35, no. 3, 2011, pp. 203–222.",
       "metadataSource": "Crossref or DataCite, as recorded in this repository on 13 December 2026",
       "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1145/1180405.1180435",
+      "title": "A natural language approach to automated cryptanalysis of two-time pads",
+      "authors": [
+        "Joshua Mason",
+        "Kathryn Watkins",
+        "Jason M. Eisner",
+        "Adam Stubblefield"
+      ],
+      "year": 2006,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "235-244",
+      "catalogId": "TP067",
+      "citation": "Joshua Mason, Kathryn Watkins, Jason M. Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS), 2006, pp. 235–244.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1180405.1180435",
+      "checkedUtc": "2026-12-23"
     },
     {
       "doi": "10.48550/arXiv.1912.04519",
@@ -45,6 +77,20 @@
       "citation": "April Lia Hananto, Arip Solehudin, Agung Susilo Yuda Irawan and Bayu Priyatna, “Analyzing the Kasiski Method Against Vigenere Cipher,” arXiv, 2019.",
       "metadataSource": "Crossref or DataCite, as recorded in this repository on 13 December 2026",
       "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1080/01611190600803819",
+      "title": "Kasiski's Test: Couldn't the Repetitions be by Accident?",
+      "authors": [
+        "Klaus Pommerening"
+      ],
+      "year": 2006,
+      "venue": "Cryptologia, vol. 30, no. 4",
+      "pages": "346-352",
+      "catalogId": "CL22171",
+      "citation": "Klaus Pommerening, “Kasiski's Test: Couldn't the Repetitions be by Accident?” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/01611190600803819",
+      "checkedUtc": "2026-12-23"
     },
     {
       "doi": "10.6028/NIST.FIPS.197-upd1",

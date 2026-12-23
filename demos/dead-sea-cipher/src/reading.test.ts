@@ -25,16 +25,19 @@ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
 };
 
 describe('Further reading data', () => {
-  it('pins the five registry-verified DOI records in exhibit order', () => {
+  it('pins the eight registry-verified DOI records in exhibit order', () => {
     expect(READING_LIST.map((record) => record.doi)).toEqual([
       '10.1002/j.1538-7305.1949.tb00928.x',
+      '10.1080/0161-118691861001',
       '10.1080/01611194.2011.583711',
+      '10.1145/1180405.1180435',
       '10.48550/arXiv.1912.04519',
+      '10.1080/01611190600803819',
       '10.6028/NIST.FIPS.197-upd1',
       '10.6028/NIST.SP.800-38D',
     ]);
     expect(READING_LIST.map((record) => record.catalogId)).toEqual([
-      'TP021', 'TP023', 'ARX-1912.04519v1', 'CL11485', 'CL11469',
+      'TP021', 'CL24852', 'TP023', 'TP067', 'ARX-1912.04519v1', 'CL22171', 'CL11485', 'CL11469',
     ]);
   });
 

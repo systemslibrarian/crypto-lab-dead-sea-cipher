@@ -53,8 +53,11 @@ The Challenge asks for a Python program that finds the affine key (a, b) of a fr
 The list with full citations and a note on each source is under Further reading in the [app README](demos/dead-sea-cipher/README.md#further-reading) and on the live page. It covers:
 
 - Atbash, Caesar and affine cipher, One-time pad, Full Arc, Challenge: C. E. Shannon (1949), [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x)
+- Caesar and affine cipher, Challenge: John M. Carroll and Steve Martin (1986), [doi:10.1080/0161-118691861001](https://doi.org/10.1080/0161-118691861001)
 - One-time pad: Steven M. Bellovin (2011), [doi:10.1080/01611194.2011.583711](https://doi.org/10.1080/01611194.2011.583711)
+- One-time pad: Joshua Mason and others (2006), [doi:10.1145/1180405.1180435](https://doi.org/10.1145/1180405.1180435)
 - Vigenère: April Lia Hananto and others (2019), [doi:10.48550/arXiv.1912.04519](https://doi.org/10.48550/arXiv.1912.04519)
+- Vigenère: Klaus Pommerening (2006), [doi:10.1080/01611190600803819](https://doi.org/10.1080/01611190600803819)
 - AES-256-GCM: NIST FIPS 197 Update 1 (2023), [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1)
 - AES-256-GCM: M J Dworkin, NIST SP 800-38D (2007), [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D)
 
