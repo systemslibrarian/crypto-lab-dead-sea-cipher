@@ -18,16 +18,4 @@ export const NONTEXT_BASELINE: Record<
   { ratio: number; required: number; unverified: boolean }
 > = {
   "control-boundary|a.cl-btn": { ratio: 1.42, required: 3.0, unverified: false },
-  "control-boundary|button#tab-aes": { ratio: 1.06, required: 3.0, unverified: false },
-  "control-boundary|button#tab-aes.active": { ratio: 1.03, required: 3.0, unverified: false },
-  "control-boundary|button#tab-atbash": { ratio: 1.06, required: 3.0, unverified: false },
-  "control-boundary|button#tab-atbash.active": { ratio: 1.03, required: 3.0, unverified: false },
-  "control-boundary|button#tab-caesar": { ratio: 1.06, required: 3.0, unverified: false },
-  "control-boundary|button#tab-caesar.active": { ratio: 1.03, required: 3.0, unverified: false },
-  "control-boundary|button#tab-full-arc": { ratio: 1.06, required: 3.0, unverified: false },
-  "control-boundary|button#tab-full-arc.active": { ratio: 1.03, required: 3.0, unverified: false },
-  "control-boundary|button#tab-otp": { ratio: 1.06, required: 3.0, unverified: false },
-  "control-boundary|button#tab-otp.active": { ratio: 1.03, required: 3.0, unverified: false },
-  "control-boundary|button#tab-vigenere": { ratio: 1.06, required: 3.0, unverified: false },
-  "control-boundary|button#tab-vigenere.active": { ratio: 1.03, required: 3.0, unverified: false }
 };

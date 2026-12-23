@@ -1,0 +1,76 @@
+{
+  "checkedUtc": "2026-12-13",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 13 December 2026 Crossref or DataCite check already recorded in this repository. No new lookup was made when this file was written.",
+  "records": [
+    {
+      "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+      "title": "Communication Theory of Secrecy Systems*",
+      "authors": [
+        "C. E. Shannon"
+      ],
+      "year": 1949,
+      "venue": "Bell System Technical Journal, vol. 28, no. 4",
+      "pages": "656-715",
+      "catalogId": "TP021",
+      "citation": "C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715.",
+      "metadataSource": "Crossref or DataCite, as recorded in this repository on 13 December 2026",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1080/01611194.2011.583711",
+      "title": "Frank Miller: Inventor of the One-Time Pad",
+      "authors": [
+        "Steven M. Bellovin"
+      ],
+      "year": 2011,
+      "venue": "Cryptologia, vol. 35, no. 3",
+      "pages": "203-222",
+      "catalogId": "TP023",
+      "citation": "Steven M. Bellovin, “Frank Miller: Inventor of the One-Time Pad,” Cryptologia, vol. 35, no. 3, 2011, pp. 203–222.",
+      "metadataSource": "Crossref or DataCite, as recorded in this repository on 13 December 2026",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.48550/arXiv.1912.04519",
+      "title": "Analyzing the Kasiski Method Against Vigenere Cipher",
+      "authors": [
+        "April Lia Hananto",
+        "Arip Solehudin",
+        "Agung Susilo Yuda Irawan",
+        "Bayu Priyatna"
+      ],
+      "year": 2019,
+      "venue": "arXiv",
+      "catalogId": "ARX-1912.04519v1",
+      "citation": "April Lia Hananto, Arip Solehudin, Agung Susilo Yuda Irawan and Bayu Priyatna, “Analyzing the Kasiski Method Against Vigenere Cipher,” arXiv, 2019.",
+      "metadataSource": "Crossref or DataCite, as recorded in this repository on 13 December 2026",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "title": "Advanced Encryption Standard (AES)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": 2023,
+      "venue": "Federal Information Processing Standards Publication 197 Update 1",
+      "catalogId": "CL11485",
+      "citation": "National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197 Update 1, 2023.",
+      "metadataSource": "Crossref or DataCite, as recorded in this repository on 13 December 2026",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-38D",
+      "title": "Recommendation for block cipher modes of operation :",
+      "authors": [
+        "M J Dworkin"
+      ],
+      "year": 2007,
+      "venue": "NIST Special Publication 800-38D",
+      "catalogId": "CL11469",
+      "citation": "M J Dworkin, “Recommendation for block cipher modes of operation :,” NIST Special Publication 800-38D, 2007.",
+      "metadataSource": "Crossref or DataCite, as recorded in this repository on 13 December 2026",
+      "checkedUtc": "2026-12-13"
+    }
+  ]
+}

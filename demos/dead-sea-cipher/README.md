@@ -49,17 +49,34 @@ npm run dev
 
 Run the native kit with `python3 run_game.py solutions/chi_square.py --trials 20` from `python/`. The downloadable ZIP contains `oracle.py`, `run_game.py`, starters, solutions, fixtures, helpers, tests, and its own README.
 
-## Primary Sources
+## Further reading
 
-- **Atbash, Caesar and affine cipher, One-time pad, Full Arc, Challenge.** C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x) — Atbash: Pages twenty-four through twenty-nine explain why language statistics and small key uncertainty matter to classical secrecy systems. Caesar and affine cipher: The cryptanalysis discussion distinguishes key counting from the statistical structure that a monoalphabetic substitution preserves. One-time pad: Pages forty-four through forty-six state the perfect-secrecy condition and pages fifty-nine through sixty treat key reuse and language redundancy. Full Arc: The secrecy-system framework supplies the boundary between historical frequency attacks, perfect secrecy and computational constructions. Challenge: Background: Shannon’s theory of secrecy systems explains why the statistics of a language help an attacker who can try the keys. (Catalog TP021; Crossref checked 2026-12-13.)
-- **One-time pad.** Steven M. Bellovin, “Frank Miller: Inventor of the One-Time Pad,” Cryptologia, vol. 35, no. 3, 2011, pp. 203–222. [doi:10.1080/01611194.2011.583711](https://doi.org/10.1080/01611194.2011.583711) — One-time pad: The historical reconstruction identifies Miller’s surviving 1882 record while separating provenance from later Vernam–Mauborgne influence. (Catalog TP023; Crossref checked 2026-12-13.)
-- **Vigenère.** April Lia Hananto, Arip Solehudin, Agung Susilo Yuda Irawan and Bayu Priyatna, “Analyzing the Kasiski Method Against Vigenere Cipher,” arXiv, 2019. [doi:10.48550/arXiv.1912.04519](https://doi.org/10.48550/arXiv.1912.04519) — Vigenère: Pages two through eight work through repeated sequences, distances and candidate keyword lengths rather than treating the first factor as proof. (Catalog ARX-1912.04519v1; Crossref checked 2026-12-13.)
-- **AES-256-GCM.** National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197 Update 1, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1) — AES-256-GCM: Sections three through six define the AES block cipher, its parameters and transformations without turning AES itself into an application protocol. (Catalog CL11485; Crossref checked 2026-12-13.)
-- **AES-256-GCM.** M J Dworkin, “Recommendation for block cipher modes of operation :,” NIST Special Publication 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D) — AES-256-GCM: The authenticated-encryption definition and IV requirements separate GCM’s tag guarantee from a generic checksum claim. (Catalog CL11469; Crossref checked 2026-12-13.)
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Atbash, Caesar and affine cipher, One-time pad, Full Arc, Challenge.** C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x). Atbash: Pages twenty-four through twenty-nine explain why language statistics and small key uncertainty matter to classical secrecy systems. Caesar and affine cipher: The cryptanalysis discussion distinguishes key counting from the statistical structure that a monoalphabetic substitution preserves. One-time pad: Pages forty-four through forty-six state the perfect-secrecy condition and pages fifty-nine through sixty treat key reuse and language redundancy. Full Arc: The secrecy-system framework supplies the boundary between historical frequency attacks, perfect secrecy and computational constructions. Challenge: Background: Shannon’s theory of secrecy systems explains why the statistics of a language help an attacker who can try the keys.
+- **One-time pad.** Steven M. Bellovin, “Frank Miller: Inventor of the One-Time Pad,” Cryptologia, vol. 35, no. 3, 2011, pp. 203–222. [doi:10.1080/01611194.2011.583711](https://doi.org/10.1080/01611194.2011.583711). One-time pad: The historical reconstruction identifies Miller’s surviving 1882 record while separating provenance from later Vernam–Mauborgne influence.
+- **Vigenère.** April Lia Hananto, Arip Solehudin, Agung Susilo Yuda Irawan and Bayu Priyatna, “Analyzing the Kasiski Method Against Vigenere Cipher,” arXiv, 2019. [doi:10.48550/arXiv.1912.04519](https://doi.org/10.48550/arXiv.1912.04519). Vigenère: Pages two through eight work through repeated sequences, distances and candidate keyword lengths rather than treating the first factor as proof.
+- **AES-256-GCM.** National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197 Update 1, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). AES-256-GCM: Sections three through six define the AES block cipher, its parameters and transformations without turning AES itself into an application protocol.
+- **AES-256-GCM.** M J Dworkin, “Recommendation for block cipher modes of operation :,” NIST Special Publication 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). AES-256-GCM: The authenticated-encryption definition and IV requirements separate GCM’s tag guarantee from a generic checksum claim.
+
+<!-- END GENERATED FURTHER READING -->
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/)
+- [Enigma Forge](https://systemslibrarian.github.io/crypto-lab-enigma-forge/)
+- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
+- [Iron Serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Build & Verify
 
-Run `npm test` (Vitest, the publishing-control tests and the Python-kit tests), `npm run build`, and `npx playwright test`. The current gates contain 82 Vitest tests, 2 publishing-control tests, 13 Python-kit tests, and 84 browser tests. `npm run derive:challenge-corpus` measures the worked solution on one million random-word Challenge texts and writes the shared fixtures. `npm run test:challenge-mutation` makes 13 deliberate mistakes in the Challenge game (each win condition, the call limit, each answer rule and each kind of fresh randomness) in an isolated copy, requires its named test to fail, and requires exact source and artifact restoration.
+Run `npm test` (Vitest, the publishing-control tests and the Python-kit tests), `npm run build`, and `npx playwright test`. The current gates contain 82 Vitest tests, 2 publishing-control tests, 13 Python-kit tests, and 84 browser tests. `npm run derive:challenge-corpus` measures the worked solution on one million random-word Challenge texts and writes the shared fixtures. `npm run test:challenge-mutation` makes 13 deliberate mistakes in the Challenge game (each win condition, the call limit, each answer rule and each kind of fresh randomness) in an isolated copy, requires its named test to fail, and requires exact source and artifact restoration. Further reading and Related demos live in `src/reading.json` and `src/related.json`; `npm run reading:write` writes them into `index.html` and this file, and `npm run build` first runs `npm run reading:check`, which fails when they differ.
 
 ## Part of the Crypto-Lab Suite
 

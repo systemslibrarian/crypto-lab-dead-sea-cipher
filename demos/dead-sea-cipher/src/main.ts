@@ -11,15 +11,15 @@ import { letterFrequency, indexOfCoincidence, ENGLISH_FREQUENCIES } from './anal
 import { kasiskiExamination } from './analysis/kasiski.ts';
 import { crackCaesar } from './analysis/caesar-crack.ts';
 import { SCRIPTURE_REFERENCES, ERAS, FULL_ARC_REFLECTION, LESSONS_MAP } from './content/scripture.ts';
-import { readingSectionMarkup } from './reading';
 
 const app = document.getElementById('app')!;
 
-// The era tabs, in timeline order, plus the synthesizing "Full Arc" view.
-const TABS: Array<{ id: string; name: string; year: string }> = [
-  ...ERAS.map(e => ({ id: e.id, name: e.name, year: e.year })),
-  { id: 'full-arc', name: 'Full Arc', year: '2,600 yrs' },
-  { id: 'challenge', name: 'Challenge', year: '' },
+// The exhibit strip: the era tabs in timeline order (each panel's heading gives the year), the
+// synthesizing "Full Arc" view, and the Challenge last.
+const TABS: Array<{ id: string; name: string }> = [
+  ...ERAS.map(e => ({ id: e.id, name: e.name })),
+  { id: 'full-arc', name: 'Full Arc' },
+  { id: 'challenge', name: 'Challenge' },
 ];
 
 // ─── Build the full HTML ───
@@ -40,7 +40,7 @@ function buildApp(): void {
     <aside class="challenge-callout"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
     <main id="main-content">
-    <nav class="timeline-nav" role="tablist" aria-label="Cryptographic eras and Challenge">
+    <nav class="timeline-nav exhibit-strip" role="tablist" aria-label="Cryptographic eras and Challenge">
       ${TABS.map((t, i) => `<button
         role="tab"
         id="tab-${t.id}"
@@ -48,8 +48,9 @@ function buildApp(): void {
         aria-controls="panel-${t.id}"
         aria-selected="${i === 0 ? 'true' : 'false'}"
         tabindex="${i === 0 ? '0' : '-1'}"
-        class="${i === 0 ? 'active' : ''}">
-        ${t.name}${t.year ? `<span class="tab-year">${t.year}</span>` : ''}
+        class="exhibit-strip-item${i === 0 ? ' active' : ''}">
+        <span class="exhibit-strip-num" aria-hidden="true" data-num="${String(i + 1).padStart(2, '0')}"></span>
+        ${t.name}
       </button>`).join('')}
     </nav>
 
@@ -65,10 +66,6 @@ function buildApp(): void {
       </section>
     </div>
     </main>
-
-    <section id="lecture-reading" class="reading-section" aria-labelledby="lecture-reading-title">
-      ${readingSectionMarkup()}
-    </section>
   `;
 
   initNavigation();
@@ -83,6 +80,18 @@ function buildApp(): void {
 }
 
 // ─── Navigation (ARIA tabs pattern) ───
+
+/**
+ * A pointer click on a cell of the exhibit strip brings the top of the panel it opened to just
+ * under the sticky top bar. Keyboard activation (Enter or Space, a click with `detail` 0) and the
+ * arrow keys do not scroll, so the focused tab stays in view.
+ */
+function showPanelTop(id: string): void {
+  const bar = document.querySelector<HTMLElement>('.cl-topbar')?.offsetHeight ?? 0;
+  const top = document.getElementById(`panel-${id}`)!.getBoundingClientRect().top + window.scrollY - bar - 12;
+  window.scrollTo({ top: Math.max(0, top) });
+}
+
 function initNavigation(): void {
   const tabs = Array.from(app.querySelectorAll<HTMLButtonElement>('.timeline-nav button'));
 
@@ -101,7 +110,10 @@ function initNavigation(): void {
   }
 
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => selectTab(tab, false));
+    tab.addEventListener('click', (event) => {
+      selectTab(tab, false);
+      if (event.detail > 0) showPanelTop(tab.dataset.era!);
+    });
     tab.addEventListener('keydown', e => {
       let next = -1;
       switch (e.key) {
@@ -157,6 +169,13 @@ function initChallengeRoute(): void {
     } else if (challengeHash()) {
       history.replaceState(null, '', location.pathname + location.search);
     }
+  });
+  // The first click arrives before the workspace has loaded: bring its top under the bar once it has.
+  tab.addEventListener('click', (event) => {
+    if (event.detail === 0) return;
+    void mountChallenge().then(() => {
+      if (tab.getAttribute('aria-selected') === 'true') showPanelTop('challenge');
+    });
   });
   // The callout opens the Challenge also when the address already ends in #challenge.
   callout.addEventListener('click', (event) => {

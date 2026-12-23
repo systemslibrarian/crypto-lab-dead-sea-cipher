@@ -10,7 +10,7 @@ const DOIS = [
 
 test('Further reading is initially visible outside main with pinned DOI text and order', async ({ page }) => {
   await page.goto('.');
-  const section = page.locator('#lecture-reading');
+  const section = page.locator('#further-reading');
   await expect(section).toBeVisible();
   await expect(section.locator('h2')).toHaveText('Further reading');
   expect(await section.evaluate((node) => node.closest('main'))).toBeNull();
@@ -30,6 +30,6 @@ test('Further reading remains visible from Full Arc and Challenge tabs', async (
   for (const id of ['full-arc', 'challenge']) {
     await page.locator(`#tab-${id}`).click();
     await expect(page.locator(`#panel-${id}`)).toBeVisible();
-    await expect(page.locator('#lecture-reading')).toBeVisible();
+    await expect(page.locator('#further-reading')).toBeVisible();
   }
 });
