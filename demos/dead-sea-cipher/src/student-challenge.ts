@@ -5,6 +5,7 @@ import starter from '../python/starters/recover.py?raw';
 import solution from '../python/solutions/chi_square.py?raw';
 import { AFFINE_KEY_COUNT, createAffineRecoveryGame } from './challenge/affine-recovery';
 import { AFFINE_MIN_LETTERS } from './challenge/corpus';
+import { HINTS } from './challenge-hints';
 import { withReading } from './reading';
 
 export const PYTHON_STARTER = starter;
@@ -42,6 +43,7 @@ const exercise: StudentExercise<Uint8Array> = {
     prediction: 'It finds the key in every game. On one million random texts made the same way, the right key had the lowest score every time.',
     explanation: `The program decrypts the ciphertext with each of the ${AFFINE_KEY_COUNT} keys and counts the letters of each result. The chi-square score measures how far those counts are from English. With the right key, common letters such as E, T and A are common again, so its score is the lowest; a wrong key moves them onto rare letters. This works because the affine cipher has only ${AFFINE_KEY_COUNT} keys and always turns the same letter into the same letter. A modern cipher such as AES (the AES tab) has far too many keys to try, and its output does not keep the letter counts.`,
   },
+  hints: HINTS['affine-key-recovery'],
   createGame: () => createAffineRecoveryGame(),
 };
 
